@@ -1,0 +1,51 @@
+# RawCam scene profile — excerpt_status: search-snippet-only
+id: jp_desk
+market: JP
+scene: desk_room
+language: ja
+features:
+  furniture:
+    - 租来公寓多数无家具；床、桌子、柜子需自购（二手群/メルカリ/ニトリ常见）
+    - 入住初期可能只有空调；甚至无顶灯、无窗帘
+    - 1K/1R/2DK 等小户型；书桌与床常挤在同一洋室
+  lighting:
+    - 入住初期常无窗帘；朝南透光强、潮湿季靠自然通风
+    - 顶灯需自购；窗帘买短了会露出下部透光（有人用白纸糊底）
+  clutter:
+    - 刚入住可睡地板几天；泡沫垫+被褥凑合
+    - 二手家具+假绿植等凑出来的“刚安顿”感
+  camera:
+    - 答主自述“看房去的时候拍的照片”——手机随手拍空房/半装房是真实习惯
+search_queries_seed:
+  - "日本 一人暮らし 部屋 机"
+  - "1K デスク 部屋 写真"
+  - "賃貸 カーテンなし 部屋"
+avoid:
+  - 样板级和风榻榻米五件套硬贴（知乎亦有人批评为伪标准）
+  - 精装拎包入住样板间（除非 sharehouse 特例）
+  - 过大留白无生活痕迹
+sources:
+  - title: "日本租房真实分享。"
+    url: https://zhuanlan.zhihu.com/p/584539858
+    excerpt: "租来的房子一般都是有空调，但是没有家具，连窗帘，煤气灶台都没有，家具都需要自己购买。……我刚住进去的时候没买家具，就睡在地上睡了几天，窗帘买短了，在下边糊上了白纸……这是我看房去的时候拍的照片，一下就看上了厕所的智能马桶和阳台上的大推拉窗户。"
+    excerpt_status: search_snippet
+  - title: "在日本租房还要自己买家具?你知道去哪买性价比好?"
+    url: https://zhuanlan.zhihu.com/p/118683897
+    excerpt: "当你签约完走进新家时，会发现家里空荡荡，没有床、没有地铺的晚上如何过夜？小酱在广岛租房时，甚至入住时没有灯，夜晚全靠电脑度过了！"
+    excerpt_status: search_snippet
+  - title: "日本租房时，公寓平面图该怎么看？"
+    url: https://zhuanlan.zhihu.com/p/403036728
+    excerpt: "日本公寓（包括厨房)通常不会配备傢具……日本的大多数公寓不配备家具。除了家具之外，你可能还需购买这些东西：顶灯、窗帘、冰箱等等。……玄関……你脱鞋子的地方！"
+    excerpt_status: search_snippet
+  - title: "赴日第一件事 解决租房与家具购置问题 处处是干货"
+    url: https://zhuanlan.zhihu.com/p/39669614
+    excerpt: "因为在日本租房多数房子都是不带家具的……到达东京以后中介先带我们到池袋ニトリ买了第一天睡觉必需的床垫、枕头等……家具我主要在ニトリ和中古店购买。"
+    excerpt_status: search_snippet
+  - title: "前辈分享|大阪留学生租房体验 带你看看我家的硬件设施"
+    url: https://zhuanlan.zhihu.com/p/40302248
+    excerpt: "我的房子是2DK……房租是49000+5000管理费，三楼，无电梯。……早上起床的时候不会刺眼（暂时没按上窗帘子），只要外面刮风，我这个屋子就进风"
+    excerpt_status: search_snippet
+  - title: "日本生活居住经验杂谈—如何置办家具家电"
+    url: https://zhuanlan.zhihu.com/p/38170893
+    excerpt: "日本这边租房子，大多数房子里就只带有一个空调，剩下所有的家电都需要自己来想办法置办。……首先是床垫。最开始，别的家电可以没有，但是床垫是必须的"
+    excerpt_status: search_snippet

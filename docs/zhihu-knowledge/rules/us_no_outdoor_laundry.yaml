@@ -1,0 +1,20 @@
+id: us_no_outdoor_laundry
+markets: [US]
+category: neighborhood_norm
+level: medium
+rule: 美国住宅外景避免阳台/院子大片晾衣；优先烘干机或室内洗衣房叙事
+detect_hint: 检查窗外、阳台、后院是否有晾衣绳/晾晒衣物
+suggestion: 删除晾衣；可改为烘干机、洗衣房或收纳篮
+sources:
+  - title: "有哪些事情是你去到美国才知道的？"
+    url: https://www.zhihu.com/question/305341854
+    excerpt: "在这边就没有晾晒衣服的习惯，都是用烘干机……当地人觉得把衣服晾晒在外面会很不雅观，会降低房价"
+    excerpt_status: search_snippet
+  - title: "据说在美国规定阳台不能晾衣服的，但是美国穷人买不起烘干机怎么办？"
+    url: https://www.zhihu.com/question/429914363/answer/1609380670
+    excerpt: "根据《纽约时报》的调查，现在美国还有30万个社区、6000万人口被禁止户外晾晒衣服。"
+    excerpt_status: search_snippet
+  - title: "为什么美国人都使用烘衣机而不晾衣服呢？"
+    url: https://www.zhihu.com/question/20729178
+    excerpt: "在美国的许多地方，有一种没有正式立法的禁令，叫做“晒衣绳禁令”。"
+    excerpt_status: search_snippet

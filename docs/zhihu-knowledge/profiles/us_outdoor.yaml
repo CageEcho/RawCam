@@ -1,0 +1,46 @@
+# RawCam scene profile — excerpt_status: search-snippet-only
+id: us_outdoor
+market: US
+scene: backyard_bbq   # close variant of balcony/porch; evidence stronger for backyard BBQ/patio
+language: en
+features:
+  furniture:
+    - 独立别墅/联排常见后院院子；公寓则常有公共室内外烧烤区
+    - 家家户户常见烧烤工具/烤架
+  lighting:
+    - 夏日户外BBQ；选址注意遮棚或树荫（公园烤架区提示）
+  clutter:
+    - Costco/沃尔玛采购食材后的户外聚会场景
+    - 前后草坪需维护（郊区 house）
+  camera:
+    - 证据偏弱；演示可用横向手机拍烤架与院子一角（标明推断）
+search_queries_seed:
+  - "backyard BBQ grill patio"
+  - "apartment complex BBQ area"
+  - "summer backyard party iphone"
+avoid:
+  - 无烤架的精修露台样板照
+  - 阳台大片晾衣（社区禁令风险）
+  - 把“阳台”画成中国式封闭晾衣阳台
+sources:
+  - title: "外国有哪些特色烧烤美食？"
+    url: https://www.zhihu.com/question/532529416/answer/2508028380
+    excerpt: "去美国同事朋友家里聚会，尤其夏天，10次里9次都是后院烧烤趴。……基本上家家户户都有烧烤工具，烧烤食材也就是去一趟costco和沃尔玛的事情，独立别墅和联排别墅都有院子可以烧烤，就算住的是公寓，也会有公共的室内室外烧烤区域"
+    excerpt_status: search_snippet
+  - title: "超实用BBQ全攻略：如何搞一场叫人欲罢不能的美式BBQ？"
+    url: https://zhuanlan.zhihu.com/p/21579375
+    excerpt: "BBQ才是美国夏天永恒的主题……除了自家后院、或者小区的烤架，公园里一般都有带烤架和桌椅的烧烤区域……尽量选择座椅顶上有遮棚或者附近有树荫的地方。"
+    excerpt_status: search_snippet
+  - title: "有没有在美国生活过的，能聊聊实际美国人民的生活吗？"
+    url: https://www.zhihu.com/question/10463730509
+    excerpt: "在郊区，房子和房子之间隔得很远……孩子喜欢在院子打球……周末会去院子里烧烤、约三五朋友聚聚……有前后草坪，草坪比房子大"
+    excerpt_status: search_snippet
+  - title: "有哪些事情是你去到美国才知道的？"
+    url: https://www.zhihu.com/question/305341854
+    excerpt: "那些房子每一栋都是独立的，有着宽敞的前院和后院，可以种花养草，还可以建造自己的游泳池。……住宅区没有围墙，也没有门卫"
+    excerpt_status: search_snippet
+  - title: "据说在美国规定阳台不能晾衣服的，但是美国穷人买不起烘干机怎么办？"
+    url: https://www.zhihu.com/question/429914363/answer/1609380670
+    excerpt: "不过美国确实有很多地方是不能晾衣服的。……根据《纽约时报》的调查，现在美国还有30万个社区、6000万人口被禁止户外晾晒衣服。"
+    excerpt_status: search_snippet
+why_variant: "任务建议 us_outdoor/us_balcony；公开摘录里‘后院 BBQ + 公寓公共烧烤区’细节密度高于单纯阳台，故 scene 取 backyard_bbq，并保留公寓公共烧烤区作为阳台/户外替代。"

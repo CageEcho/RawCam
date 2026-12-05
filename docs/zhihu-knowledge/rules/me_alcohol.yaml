@@ -1,0 +1,32 @@
+# Cultural rule — excerpt_status: search-snippet-only
+id: me_alcohol
+markets: [SA, AE]
+category: religion
+level: high
+rule: 画面中不出现酒精饮品、酒杯、酒瓶、酒具或酒类文化背景图
+detect_hint: 检查桌面、背景中的瓶子、高脚杯、吧台、酒瓶标签与酒类海报
+suggestion: 替换为阿拉伯咖啡壶/小咖啡杯、茶具、椰枣或干果盘（待客场景）
+sources:
+  - title: "去沙特出差，需要注意什么？"
+    url: https://www.zhihu.com/question/577598912
+    excerpt: "2、不要喝酒，可能带来麻烦。沙特阿拉伯禁止任何种类的酒精饮料。违反法律的人将受到数百鞭刑、驱逐出境、罚款或监禁。……3、严禁饮酒，饮酒和私自酿酒都会受到严刑制裁。"
+    excerpt_status: search_snippet
+  - title: "沙特首次开放旅游签证，去沙特旅游有哪些禁忌和注意事项呢？"
+    url: https://zhuanlan.zhihu.com/p/86762955
+    excerpt: "外国游客在沙特不许喝酒精饮料。……切勿携带含酒精饮品或猪肉入境，一经发现物品没收销毁，携带者将遭拘捕、高额罚款、鞭刑等重罚。……沙特人喜欢以本国特有的咖啡待客，喝的时候用小杯子"
+    excerpt_status: search_snippet
+  - title: "迪拜旅游注意点和禁忌丨旅游"
+    url: https://zhuanlan.zhihu.com/p/56793724
+    excerpt: "饮食：只有在寓所或有住房的饭店可以喝酒，其他地方不可以；非阿拉伯人要买酒必须到指定的地方拿着酒牌购买"
+    excerpt_status: search_snippet
+  - title: "征服中东市场！你不能不知道的风俗与禁忌"
+    url: https://zhuanlan.zhihu.com/p/390332304
+    excerpt: "涉及酒的商品：酒（禁运品，海关无法清关、物流无法运输）、酒杯、酒具、酿酒设备、酒类产品背景图片或与酒类文化有关的商品"
+    excerpt_status: search_snippet
+  - title: "亚马逊中东站到底好不好做，并且好不好注册？"
+    url: https://www.zhihu.com/question/418948847
+    excerpt: "禁忌五：不食猪肉不喝酒。……酒和电子烟是禁止进入当地海关的"
+    excerpt_status: search_snippet
+notes:
+  - "AE（迪拜）与 SA 强度不同：迪拜允许在许可场所饮酒，但商品图/跨境详情仍应避开酒具酒图；沙特按高风险一律禁酒画面。"
+  - "suggestion 中的咖啡待客来自 p/86762955；椰枣作为待客/饮食常见元素见外贸清单等文，未把未核验的‘必须上椰枣’写成硬规则。"

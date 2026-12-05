@@ -1,0 +1,58 @@
+# RawCam scene profile — excerpt_status: search-snippet-only
+# Full page fetch: WebFetch+curl both HTTP 403 from zhihu.com (2026-12-05).
+# Do not treat as OCR of full answers; quotes are short snippets returned by WebSearch.
+id: us_bedroom
+market: US
+scene: bedroom
+language: en
+features:
+  furniture:
+    - 公寓卧室常见地毯地面（Floor/地毯需在入住检查中核对破损与脏污）
+    - 壁柜 Closet（入住清单单独检查受潮/开合）
+    - 郊区独栋多为木结构二层 house，户内面积常见百平级
+  lighting:
+    - 百叶窗 Shades（入住清单单独检查能否正常使用）
+    - 卧室灯具/灯泡需单独检查是否完好
+  clutter:
+    - 入住检查强调地毯脏污、墙面钉眼、门把手脱落等生活痕迹
+    - 搬家/搬运家具时墙角易磕碰（圆角比方角更耐磕）
+  camera:
+    - 证据偏弱：公开摘录多为入住检查清单与住宅形态，少见“随手拍构图”专述
+    - 演示可用：竖拍手机广角拍卧室一角（需在路演标明为推断，非原文）
+search_queries_seed:
+  - "messy bedroom carpet blinds apartment"
+  - "college apartment bedroom iphone"
+  - "my bedroom blinds carpet"
+avoid:
+  - 样板间级无地毯磨损、无钉眼
+  - 过度整洁无生活痕迹
+  - 专业布光影棚感
+  - 窗外大片晾衣（许多社区禁止户外晾衣，见文化规则 us_no_outdoor_laundry）
+sources:
+  - title: "美国留学租房攻略 | 公寓入住指南"
+    url: https://zhuanlan.zhihu.com/p/28740509
+    excerpt: "入住的时候，公寓会给你一张表格（ Move-in Inspection ）……需要你检查包含公寓墙面、地毯和家电等等的情况。……卧室篇 1. Floor 地板/地毯：是否有破损，地毯脏不脏；……6. Shades百叶窗：百叶窗能否正常使用；7. Light灯：灯泡是否能正常工作，灯具是否完好。"
+    excerpt_status: search_snippet
+  - title: "在美国买房，装修和布置有什么值得注意的方面？"
+    url: https://www.zhihu.com/question/38387952
+    excerpt: "一、室内墙角。圆角比方角要好的多。……方角容易在搬箱子搬家具等东西时被磕掉一小块,出现残缺。……二、窗套。有窗套(window trim)比较好。"
+    excerpt_status: search_snippet
+  - title: "有没有在美国生活过的，能聊聊实际美国人民的生活吗？"
+    url: https://www.zhihu.com/question/10463730509
+    excerpt: "房子是建于1999年的二层house，户内大概230平米，有前后草坪，草坪比房子大，伺候起来很麻烦。……现实中，70%的人住在郊区或农村，房子几乎都是独栋……房子大多是木结构，晚上走动会有咯吱声"
+    excerpt_status: search_snippet
+  - title: "有哪些事情是你去到美国才知道的？"
+    url: https://www.zhihu.com/question/305341854
+    excerpt: "如果你去过美国的郊区，那些房子每一栋都是独立的，有着宽敞的前院和后院……在这边就没有晾晒衣服的习惯，都是用烘干机……美国人烧水是挺奇葩的，他们用微波炉或者煤气灶来烧开水……很多人都没见过（电热水壶）。"
+    excerpt_status: search_snippet
+  - title: "有没有生活在美国的小伙伴讲一下美国的真实生活环境是啥样的？"
+    url: https://www.zhihu.com/question/427396182
+    excerpt: "美国地广人稀，很多城市像是被镶嵌在自然环境里……社区活动很多……我们叫Potluck，就是每个人带一份食物，一起聊天聚餐。"
+    excerpt_status: search_snippet
+  - title: "美国法律规定不许在自家院子里晾晒衣物是真的吗？"
+    url: https://www.zhihu.com/question/23742092
+    excerpt: "（问题本身确认社区/法规层面是否禁止户外晾衣；相关回答链到多州晒衣绳禁令讨论。）"
+    excerpt_status: search_snippet_title_only
+notes:
+  - "百叶窗+地毯是可直接挂在结果页溯源的硬细节，主锚点为 p/28740509 入住清单。"
+  - "充电线/床上乱衣服等 PRD 示例 clutter 在本轮公开摘录中未直接出现，未写入 features.clutter，避免编造。"

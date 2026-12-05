@@ -1,0 +1,50 @@
+# RawCam scene profile — excerpt_status: search-snippet-only
+# WARNING: Middle East *living-room soft furnishing* detail is THIN on Zhihu public snippets.
+# Features below stay conservative and only claim what snippets support.
+id: me_living
+market: AE   # primary evidence Dubai/UAE; culture rules also cover SA
+scene: living
+language: ar
+features:
+  furniture:
+    - 外籍普通家庭常见高层公寓/studio；非处处金灿样板间
+    - 新城高层公寓常配泳池/健身房等公区；老城更保守、低层方正
+    - 需自购空调与必需家具（非拎包精装叙事）
+  lighting:
+    - 4–10 月极热潮湿，室内依赖空调
+    - 沙尘重：桌子一天不擦就会落灰（画面可有轻微积灰感，勿做成脏乱）
+  clutter:
+    - 普通外籍租客生活成本压力下的精简家居，而非宫殿风
+  camera:
+    - 证据偏弱；避免把“迪拜生活”拍成帆船酒店广告片
+search_queries_seed:
+  - "Dubai apartment living room dust AC"
+  - "UAE expat flat interior"
+  - "Dubai Marina apartment home"
+avoid:
+  - 酒杯/酒瓶/酒具（见规则 me_alcohol）
+  - 猪肉相关元素、猪图案
+  - 把客厅画成夜店吧台
+  - 过度金箔土豪滤镜当作“普通家庭”
+sources:
+  - title: "在迪拜生活是什么样的？"
+    url: https://www.zhihu.com/question/23995465
+    excerpt: "迪拜可以简单的划分为两个区域，老城和新城。……老城的建筑风格以传统阿拉伯建筑为主，楼房低矮方正……新城中有很多高端的商圈，里面包括写字楼和高层公寓……除去成型的城市地区，其余就是典型的沙漠地貌，因此迪拜沙尘比较厉害，桌子一天不擦就会落灰。……位于Dubai Marina这边的一居室的公寓月租是1万5000人民币左右……高层公寓……泳池和桑拿健身房是标配"
+    excerpt_status: search_snippet
+  - title: "我是怎么消费的：年轻夫妇在迪拜月收入1万迪拉姆"
+    url: https://zhuanlan.zhihu.com/p/255182037
+    excerpt: "夫妇住在位于Al Qusais的一个单间公寓 studio，一个房间兼做起居室和卧室，通常带厨房和卫生间……每月租金2,500迪。作为一次性消费，他们必须购买空调和必需的家具"
+    excerpt_status: search_snippet
+  - title: "迪拜旅游注意点和禁忌丨旅游"
+    url: https://zhuanlan.zhihu.com/p/56793724
+    excerpt: "饮食：只有在寓所或有住房的饭店可以喝酒，其他地方不可以；非阿拉伯人要买酒必须到指定的地方拿着酒牌购买……禁食猪、马、骡、驴……"
+    excerpt_status: search_snippet
+  - title: "征服中东市场！你不能不知道的风俗与禁忌"
+    url: https://zhuanlan.zhihu.com/p/390332304
+    excerpt: "涉及酒的商品：酒（禁运品……）、酒杯、酒具、酿酒设备、酒类产品背景图片或与酒类文化有关的商品"
+    excerpt_status: search_snippet
+  - title: "亚马逊中东站到底好不好做，并且好不好注册？"
+    url: https://www.zhihu.com/question/418948847
+    excerpt: "禁忌五：不食猪肉不喝酒。……选品：中东国家禁忌很多，如酒和电子烟是禁止进入当地海关的；商品包装上如果有女士图案，衣服不能太暴露等。"
+    excerpt_status: search_snippet
+coverage_note: "家具材质、地毯花纹、 majlis 坐垫布局等传统客厅细部在本轮公开摘录中不足 5 条‘硬视觉细节’；本档 5 条来源更多支撑‘公寓形态+沙尘+禁酒禁猪’。若路演需要更密的客厅软装细节，建议补英国/澳洲客厅或继续用知乎开放平台搜索接口深挖。"

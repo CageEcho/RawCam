@@ -1,0 +1,20 @@
+id: jp_shoes_indoors
+markets: [JP]
+category: etiquette
+level: medium
+rule: 日本室内场景不得出现穿着室外鞋踩地板/榻榻米；玄关应体现脱鞋高低差
+detect_hint: 检查人物脚部、门口鞋、榻榻米上是否有鞋印/穿鞋站立
+suggestion: 门口放鞋；室内赤脚或拖鞋；榻榻米房间连拖鞋也脱
+sources:
+  - title: "为啥日本人进门脱鞋，现在还是这样？"
+    url: https://www.zhihu.com/question/34717001/answer/110694365
+    excerpt: "在日本只要有显示地板高低的地方，就说明你需要脱下鞋子或拖鞋。日本家庭的玄关大致低6英寸……这里要脱鞋换上拖鞋；如果是铺榻榻米的房间……连拖鞋都得脱下。"
+    excerpt_status: search_snippet
+  - title: "日本租房时，公寓平面图该怎么看？"
+    url: https://zhuanlan.zhihu.com/p/403036728
+    excerpt: "玄関（げんかん） 玄关、入口，你脱鞋子的地方！"
+    excerpt_status: search_snippet
+  - title: "日本有哪些家居细节，很值得我们学习？"
+    url: https://www.zhihu.com/question/384463839
+    excerpt: "再说这个和室内相差20公分的下沉式玄关，避免了室外的尘土被带入室内，同时也分隔出鞋子、雨伞以及婴儿车的区域。"
+    excerpt_status: search_snippet

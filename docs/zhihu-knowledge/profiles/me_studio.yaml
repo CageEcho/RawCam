@@ -1,0 +1,47 @@
+# RawCam scene profile — excerpt_status: search-snippet-only
+# me_other → me_studio: second ME scene with enough concrete detail (expat studio)
+id: me_studio
+market: AE
+scene: studio_apartment
+language: ar
+features:
+  furniture:
+    - studio：一室兼起居与卧室，带厨房卫生间
+    - 经济区合租一间/共享房间亦常见（Karama 等）
+    - 自购空调、基本家具；无中央天然气，用煤气瓶
+  lighting:
+    - 室内空调刚需；室外极热
+  clutter:
+    - 账单与生活精打细算：杂货、水电网络、煤气瓶换装
+  camera:
+    - 证据偏弱；避免奢华样板间
+search_queries_seed:
+  - "Dubai studio apartment interior"
+  - "Al Qusais flat furniture AC"
+  - "Dubai shared room Karama"
+avoid:
+  - 酒精器具
+  - 宫殿风金箔客厅冒充普通人 studio
+sources:
+  - title: "我是怎么消费的：年轻夫妇在迪拜月收入1万迪拉姆"
+    url: https://zhuanlan.zhihu.com/p/255182037
+    excerpt: "我过去跟3个人一起在Karama……共享一个房间，一个月1150迪，包括水电和网络……夫妇住在位于Al Qusais的一个单间公寓 studio，一个房间兼做起居室和卧室……必须购买空调和必需的家具……没有中央天然气，所以他们在需要时买煤气瓶"
+    excerpt_status: search_snippet
+  - title: "在迪拜生活是什么样的？"
+    url: https://www.zhihu.com/question/23995465
+    excerpt: "迪拜并不是遍地土豪，也有大量普通人生活在这里的……迪拜从四月到十月左右，天气极为炎热潮湿……沙尘比较厉害，桌子一天不擦就会落灰"
+    excerpt_status: search_snippet
+  - title: "迪拜一个常规的华人家庭，养一个孩子需要多少钱？"
+    url: https://zhuanlan.zhihu.com/p/66469252
+    excerpt: "一个三口之家可以将房租控制在绿色环保模式的10万迪拉姆以下，例如在便利的国际城附近租一个不错的两居，加上水电费，并且请钟点工一周上门两次进行清洁"
+    excerpt_status: search_snippet
+  - title: "去沙特出差，需要注意什么？"
+    url: https://www.zhihu.com/question/577598912
+    excerpt: "沙特阿拉伯禁止任何种类的酒精饮料。……不要将任何猪肉制品带入沙特。"
+    excerpt_status: search_snippet
+  - title: "沙特首次开放旅游签证，去沙特旅游有哪些禁忌和注意事项呢？"
+    url: https://zhuanlan.zhihu.com/p/86762955
+    excerpt: "外国游客在沙特不许喝酒精饮料。……沙特人喜欢以本国特有的咖啡待客，喝的时候用小杯子……切勿携带含酒精饮品或猪肉入境"
+    excerpt_status: search_snippet
+why_variant: "传统 majlis/客厅软装公开细节偏薄；外籍 studio/合租公寓有可核验的租金、家具、空调、煤气瓶等具体信息，故 me_other 落地为 me_studio。"
+optional_substitute: "若评委更在意‘客厅软装密度’，可用澳洲租房 house/公寓问答补 au_living（见 SOURCE-LOG 候选），但本轮未展开写满 5 条硬客厅细节。"

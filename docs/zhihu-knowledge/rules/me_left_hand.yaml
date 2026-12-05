@@ -1,0 +1,20 @@
+id: me_left_hand
+markets: [SA, AE]
+category: etiquette
+level: medium
+rule: 避免突出用左手递物/取食的手部特写；广告人物互动优先右手
+detect_hint: 检查手部特写、递杯递食物的朝向
+suggestion: 改为右手递送；或避免特写手部，只展示杯具与食物本身
+sources:
+  - title: "亚马逊中东站到底好不好做，并且好不好注册？"
+    url: https://www.zhihu.com/question/418948847
+    excerpt: "禁忌一：左手握手是禁忌。因为他们认为左手不干净……吃饭又不用筷子、勺子、刀叉，一般是手抓。"
+    excerpt_status: search_snippet
+  - title: "去沙特出差，需要注意什么？"
+    url: https://www.zhihu.com/question/577598912
+    excerpt: "忌讳左手递送东西或食物，认为这种举动有污辱人的含义。"
+    excerpt_status: search_snippet
+  - title: "沙特首次开放旅游签证，去沙特旅游有哪些禁忌和注意事项呢？"
+    url: https://zhuanlan.zhihu.com/p/86762955
+    excerpt: "禁吃猪肉，不用左手取食物，女性不出面接待客人。"
+    excerpt_status: search_snippet

@@ -1,0 +1,54 @@
+# RawCam scene profile — excerpt_status: search-snippet-only
+# Second Japan scene: typical rental interior / LDK living rather than pure desk
+id: jp_rental
+market: JP
+scene: rental_living
+language: ja
+features:
+  furniture:
+    - LDK 格局（起居+饭厅+厨房兼用）；1K/1R/2DK 常见
+    - 和室=榻榻米+押入壁橱；洋室=地毯或复合地板
+    - 玄关下足入り（鞋柜）必须脱鞋；阳台 バルコニー 常见
+    - 多数公寓不带家具，洗衣机位在平面图用 X 标出
+  lighting:
+    - 高层采光更好可拉开窗帘；低层常被迫整天拉帘
+    - 网图“明亮干净”与实地常不符；老公寓压抑、对窗近楼
+  clutter:
+    - 隔音差的铁骨造/轻量铁骨常见生活噪音压力
+    - 入住后逐步添置二手家具，非一次性精装
+  camera:
+    - 答主强调“网上照片不可信、要实地/视频看房”——参考图应偏真实空房/半装，而非中介美化图
+search_queries_seed:
+  - "賃貸 1LDK 部屋 実写"
+  - "アパート リビング  Curtain"
+  - "日本 部屋 押し入れ 洋室"
+avoid:
+  - 中介宣传片级过曝明亮空房
+  - 伪标准“榻榻米+被炉+纸糊门”全套硬贴
+  - 穿着室外鞋踩室内地板的画面
+sources:
+  - title: "日本租房时，公寓平面图该怎么看？"
+    url: https://zhuanlan.zhihu.com/p/403036728
+    excerpt: "“LDK”是指起居室、饭厅与厨房兼用的房间。……玄関……你脱鞋子的地方！……和室……榻榻米……押入れ……壁橱……通常由一个坚固的水平板壁隔为两层，大小非常适合折叠棉被睡舖。……バルコニー 阳台……日本的大多数公寓不配备家具。除了家具之外，你可能还需购买这些东西：顶灯、窗帘、冰箱等等。"
+    excerpt_status: search_snippet
+  - title: "日本租房避坑指南"
+    url: https://zhuanlan.zhihu.com/p/466933750
+    excerpt: "日本房屋中介放在网上的房屋照片，那是万万不可信的。看着明亮干净的房间，实地去看根本就不是那么回事。……我曾见过一个在图片上看起来明亮宽敞的房间，实地去了之后房顶很低很压抑，侧边的窗户对面很近就是另一栋楼，阳台也很小。……日式的房屋多是“铁骨造”或“轻量铁骨造”……总体隔音都很垃圾。"
+    excerpt_status: search_snippet
+  - title: "日本租房真实分享。"
+    url: https://zhuanlan.zhihu.com/p/584539858
+    excerpt: "日本的房型是按LDK来表示的。……1K就是一室+厨房。2LDK就相当于两室一厅一厨一卫。……租来的房子一般都是有空调，但是没有家具，连窗帘，煤气灶台都没有……我还在阳台上种的草莓"
+    excerpt_status: search_snippet
+  - title: "日本留学租房最全指南（收藏级）"
+    url: https://zhuanlan.zhihu.com/p/546307544
+    excerpt: "如果建筑物内有电梯的话，选择高层会更好。……可以拉开窗帘。……如果楼层太低，其实每天24小时拉着窗帘，也没意义。……一些老公寓里面是没有放洗衣机的地方的，连阳台上都没有。"
+    excerpt_status: search_snippet
+  - title: "为啥日本人进门脱鞋，现在还是这样？"
+    url: https://www.zhihu.com/question/34717001/answer/110694365
+    excerpt: "在日本只要有显示地板高低的地方，就说明你需要脱下鞋子或拖鞋。日本家庭的玄关大致低6英寸（15.24cm），这里要脱鞋换上拖鞋；如果是铺榻榻米的房间，会低1~2英寸，这里连拖鞋都得脱下。"
+    excerpt_status: search_snippet
+  - title: "在日本租房有什么好的经验吗？"
+    url: https://www.zhihu.com/question/28092884
+    excerpt: "关于日本租房，作为日本不动产的从业人员……租房流程：1.开始找房→2.仔细选房→3.看房→4.申请房子→ 5.签约→6. 搬家入住"
+    excerpt_status: search_snippet
+why_variant: "优先 living/rental interior；本档以 LDK+玄关脱鞋+无家具公寓为主，比狭义客厅更贴合留学生真实租房。"

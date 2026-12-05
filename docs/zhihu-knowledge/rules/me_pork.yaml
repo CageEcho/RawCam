@@ -1,0 +1,24 @@
+id: me_pork
+markets: [SA, AE]
+category: religion
+level: high
+rule: 画面与道具中不出现猪肉、猪肉制品、猪图案或猪相关 IP
+detect_hint: 检查餐盘肉类、零食包装、玩偶/印花是否含猪元素
+suggestion: 改用牛羊肉、海鲜（注意当地具体饮食习惯）、蔬果或椰枣干果
+sources:
+  - title: "去沙特出差，需要注意什么？"
+    url: https://www.zhihu.com/question/577598912
+    excerpt: "5、不要将任何猪肉制品带入沙特。伊斯兰教禁止食用猪肉……这包括猪肉风味的薯条和小吃。……禁食猪肉及一切外形丑陋和不洁之物"
+    excerpt_status: search_snippet
+  - title: "沙特首次开放旅游签证，去沙特旅游有哪些禁忌和注意事项呢？"
+    url: https://zhuanlan.zhihu.com/p/86762955
+    excerpt: "禁吃猪肉……切勿携带含酒精饮品或猪肉入境"
+    excerpt_status: search_snippet
+  - title: "征服中东市场！你不能不知道的风俗与禁忌"
+    url: https://zhuanlan.zhihu.com/p/390332304
+    excerpt: "与猪相关的商品，如猪肉、猪皮，以及猪猪图案（虽然很可爱，但小猪佩奇这个 IP 也不可以）"
+    excerpt_status: search_snippet
+  - title: "迪拜旅游注意点和禁忌丨旅游"
+    url: https://zhuanlan.zhihu.com/p/56793724
+    excerpt: "禁食猪、马、骡、驴、狗、蛇、火鸡、自死肉、浮水鱼以及一切动物的血"
+    excerpt_status: search_snippet
