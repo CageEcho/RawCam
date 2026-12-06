@@ -87,7 +87,7 @@ export const REFERENCE_PHOTOS: Record<ReferenceId, ReferencePhoto> = {
     detail: "slumped against a pillow on an unmade bed",
     photo: "/presets/real/ref-us-bed.jpg",
     aspect: 3 / 4,
-    credit: "团队成员手机实拍",
+    credit: "真实手机照片，来源待补充",
   },
   "jp-nook": {
     id: "jp-nook",

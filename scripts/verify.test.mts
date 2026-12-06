@@ -109,3 +109,12 @@ test("preset shots and reference photos exist on disk", async () => {
     assert.ok(existsSync(`public${shot.polished}`), `${key} polished`);
   }
 });
+
+test("public assets are world-readable so the static server can serve them", async () => {
+  const { readdirSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]);
+  const unreadable = walk("public").filter((file) => (statSync(file).mode & 0o004) === 0);
+  assert.deepEqual(unreadable, []);
+});
