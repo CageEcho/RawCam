@@ -161,7 +161,7 @@ export const SNIPPETS = {
   ),
 };
 
-export const BRAZIL_ASK_URL = "https://www.zhihu.com/question/waiting";
+export const BRAZIL_ASK_URL = "https://www.zhihu.com/";
 
 export const BRAZIL_ASK_TITLE =
   "在巴西长期生活的朋友，能聊聊普通家庭客厅/卧室真实长什么样吗？（家具、光线、日常杂物）";

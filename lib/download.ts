@@ -23,6 +23,22 @@ function loadImage(src: string) {
   });
 }
 
+function jpegQuality(roughness: number) {
+  return Math.max(0.42, 0.9 - (roughness / 100) * 0.46);
+}
+
+export async function compressPreview(src: string, roughness: number) {
+  const image = await loadImage(src);
+  const scale = Math.min(1, 720 / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.naturalWidth * scale);
+  canvas.height = Math.round(image.naturalHeight * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", jpegQuality(roughness)));
+}
+
 function drawCover(
   ctx: CanvasRenderingContext2D,
   image: HTMLImageElement,
@@ -53,11 +69,12 @@ function hash(n: number) {
 export async function renderLabeledJpeg(options: {
   src: string;
   channel: Channel;
+  aspect?: number;
   roughness: number;
   description: string;
 }) {
   const image = await loadImage(options.src);
-  const aspect = CHANNEL_ASPECT[options.channel];
+  const aspect = options.aspect ?? CHANNEL_ASPECT[options.channel];
   const width = 1080;
   const height = Math.round(width / aspect);
   const canvas = document.createElement("canvas");
@@ -67,14 +84,10 @@ export async function renderLabeledJpeg(options: {
   if (!ctx) throw new Error("画布不可用");
 
   const t = options.roughness / 100;
-  ctx.filter = `blur(${(t * 1.35).toFixed(2)}px) contrast(${(1.04 - t * 0.3).toFixed(3)}) brightness(${(1.03 - t * 0.2).toFixed(3)}) saturate(${(1 - t * 0.42).toFixed(3)}) sepia(${(t * 0.22).toFixed(3)})`;
-  ctx.save();
-  ctx.translate(width / 2, height / 2);
-  ctx.rotate(t * 0.012);
-  ctx.scale(1 + t * 0.035, 1 + t * 0.035);
-  ctx.translate(-width / 2, -height / 2);
+  if (t > 0) {
+    ctx.filter = `blur(${(t * 1.35).toFixed(2)}px) contrast(${(1.04 - t * 0.3).toFixed(3)}) brightness(${(1.03 - t * 0.2).toFixed(3)}) saturate(${(1 - t * 0.42).toFixed(3)}) sepia(${(t * 0.22).toFixed(3)})`;
+  }
   drawCover(ctx, image, width, height);
-  ctx.restore();
   ctx.filter = "none";
 
   if (t > 0.04) {
@@ -112,7 +125,7 @@ export async function renderLabeledJpeg(options: {
     canvas.toBlob(
       (value) => (value ? resolve(value) : reject(new Error("导出失败"))),
       "image/jpeg",
-      Math.max(0.42, 0.9 - t * 0.46),
+      jpegQuality(options.roughness),
     );
   });
   const bytes = new Uint8Array(await blob.arrayBuffer());
@@ -130,8 +143,11 @@ export function saveBlob(blob: Blob, filename: string) {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
+  link.hidden = true;
+  document.body.append(link);
   link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 export async function downloadBundle(options: {

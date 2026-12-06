@@ -1,71 +1,38 @@
-"use client";
-
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-
-export type DemoUser = { name: string; handle: string };
+import { Download, ScanLine } from "lucide-react";
+import { STUDIO_CASES } from "@/lib/cases";
+import type { StudioCaseId } from "@/lib/types";
 
 export function Header({
-  tab,
-  onTab,
-  user,
-  onLogin,
+  activeCase,
+  exportDisabled,
+  exporting,
+  onCase,
+  onExport,
 }: {
-  tab: "work" | "gallery";
-  onTab: (tab: "work" | "gallery") => void;
-  user: DemoUser | null;
-  onLogin: () => void;
+  activeCase: StudioCaseId;
+  exportDisabled: boolean;
+  exporting: boolean;
+  onCase: (id: StudioCaseId) => void;
+  onExport: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#ddd4c6] bg-[#efe8dc]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-        <div className="flex shrink-0 items-center gap-3">
-          <div className="flex size-9 items-center justify-center bg-[#8f2d2a] text-sm text-[#f6f1e8]">
-            粗
-          </div>
-          <div className="whitespace-nowrap">
-            <div className="text-lg leading-none tracking-wide">粗糙相机</div>
-            <div className="mt-1 hidden font-mono text-[10px] tracking-[0.22em] text-[#6e675e] sm:block">
-              RAWCAM
-            </div>
-          </div>
+    <header className="studio-header">
+      <div className="studio-header-inner">
+        <div className="studio-brand">
+          <span className="studio-brand-symbol" aria-hidden="true"><ScanLine size={19} strokeWidth={2.4} /></span>
+          <span><strong>RawCam</strong> <span className="studio-brand-name">粗糙相机</span></span>
         </div>
-        <nav className="flex shrink-0 gap-1">
-          {(
-            [
-              ["work", "工作台"],
-              ["gallery", "示例图库"],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onTab(id)}
-              className={
-                tab === id
-                  ? "border-b-2 border-[#8f2d2a] px-3 py-2 text-sm whitespace-nowrap"
-                  : "px-3 py-2 text-sm whitespace-nowrap text-[#6e675e]"
-              }
-            >
-              {label}
+        <nav className="studio-scripts" aria-label="路演剧本">
+          {Object.values(STUDIO_CASES).map((item) => (
+            <button key={item.id} type="button" aria-pressed={item.id === activeCase} onClick={() => onCase(item.id)}>
+              {item.tabLabel}
             </button>
           ))}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          <Badge tone="seal" className="whitespace-nowrap">
-            演示模式
-          </Badge>
-          {user ? (
-            <span className="text-sm whitespace-nowrap">
-              {user.name}
-              <span className="text-[#6e675e]"> · {user.handle}</span>
-            </span>
-          ) : (
-            <Button type="button" size="sm" variant="dark" className="whitespace-nowrap" onClick={onLogin}>
-              使用演示账号进入
-            </Button>
-          )}
-        </div>
+        <button className="studio-button studio-button-primary studio-export" type="button" onClick={onExport} disabled={exportDisabled}>
+          <Download aria-hidden="true" size={15} />
+          {exporting ? "正在打包…" : "Export（打包导出）"}
+        </button>
       </div>
     </header>
   );

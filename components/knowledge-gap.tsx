@@ -1,59 +1,51 @@
 "use client";
 
+import { ArrowUpRight, BookOpen, FileSearch, Users } from "lucide-react";
 import { useState } from "react";
-import { BRAZIL_ASK_BODY, BRAZIL_ASK_TITLE, BRAZIL_ASK_URL, SNIPPETS } from "@/lib/zhihu";
-import { Button } from "./ui/button";
+import { copyText, copyTextSynchronously } from "@/lib/clipboard";
+import { STUDIO_GAP_QUESTION } from "@/lib/cases";
 
-export function KnowledgeGap() {
-  const [copied, setCopied] = useState(false);
+export function KnowledgeGap({
+  waitingSellersCount,
+  onToast,
+}: {
+  waitingSellersCount: number;
+  onToast: (message: string, isError?: boolean) => void;
+}) {
   const [copyFailed, setCopyFailed] = useState(false);
+  const question = `${STUDIO_GAP_QUESTION.title}\n\n${STUDIO_GAP_QUESTION.body}`;
 
   async function ask() {
-    const text = `${BRAZIL_ASK_TITLE}\n\n${BRAZIL_ASK_BODY}`;
+    const copy = copyTextSynchronously(question) ? Promise.resolve() : copyText(question);
+    window.open(STUDIO_GAP_QUESTION.url, "_blank", "noopener,noreferrer");
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
+      await copy;
       setCopyFailed(false);
+      onToast("已复制问题内容，请在新页面粘贴发布");
     } catch {
-      setCopied(false);
       setCopyFailed(true);
+      onToast("未能写入剪贴板，请手动复制预填问题", true);
     }
-    window.open(BRAZIL_ASK_URL, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <section className="space-y-4 border border-[#8a5a12] bg-[#fbf8f3] p-5">
-      <p className="font-mono text-[11px] text-[#8a5a12]">F25 · 知识缺口</p>
-      <h2 className="text-2xl">巴西还不够做场景档案</h2>
-      <p className="max-w-2xl text-sm leading-7 text-[#6e675e]">
-        公开摘录里有气候和朝向，没有家具、地面、百叶或桌上杂物的清单。所以这里不生成图，也不假装有一份巴西客厅档案。
-      </p>
-      <article className="border border-[#ddd4c6] bg-white p-3">
-        <p className="text-[11px] text-[#6e675e]">搜索摘要，不是全文</p>
-        <a
-          href={SNIPPETS.brazil.url}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-1 block text-sm underline"
-        >
-          {SNIPPETS.brazil.title}
-        </a>
-        <p className="mt-2 text-xs leading-5 text-[#6e675e]">{SNIPPETS.brazil.excerpt}</p>
-      </article>
-      <div className="border border-[#ddd4c6] bg-white p-3">
-        <p className="text-xs text-[#6e675e]">将复制到剪贴板的标题</p>
-        <p className="mt-1 text-sm">{BRAZIL_ASK_TITLE}</p>
-        <p className="mt-3 text-xs text-[#6e675e]">正文</p>
-        <p className="mt-1 whitespace-pre-wrap text-sm leading-6">{BRAZIL_ASK_BODY}</p>
+    <section className="studio-gap" aria-labelledby="studio-gap-heading">
+      <span className="studio-gap-symbol" aria-hidden="true"><FileSearch size={31} strokeWidth={1.65} /></span>
+      <h2 id="studio-gap-heading">巴西市场实景档案不足，暂不盲目生成</h2>
+      <p>为避免生成刻板印象样板间，系统已拦截本次生成。</p>
+      <div className="studio-community">
+        <Users size={16} aria-hidden="true" />
+        <span>当前已有 <strong>{waitingSellersCount} 位</strong>出海卖家订阅巴西客厅实景档案。</span>
+        <span className="studio-demo-count">演示数据</span>
       </div>
-      <Button type="button" onClick={ask}>
-        打开知乎提问页
-      </Button>
-      <p className="text-xs leading-5 text-[#6e675e]">
-        会打开 {BRAZIL_ASK_URL}，并把标题和正文放进剪贴板，方便粘贴。不会调用发布接口，也不会把图发到知乎。
-        {copied ? " 标题和正文已复制。" : ""}
-        {copyFailed ? " 剪贴板没有写成，请从上面手动复制。" : ""}
-      </p>
+      <button type="button" className="studio-button studio-button-primary studio-gap-action" onClick={() => void ask()}>
+        打开知乎提问页（复制预填问题）<ArrowUpRight size={16} aria-hidden="true" />
+      </button>
+      <small className="studio-gap-hint">在打开的知乎首页选择「提问」，再粘贴问题内容。</small>
+      <a className="studio-gap-source" href={STUDIO_GAP_QUESTION.source.url} target="_blank" rel="noreferrer">
+        <BookOpen aria-hidden="true" size={14} /> 查看现有的知乎生活摘录 <ArrowUpRight aria-hidden="true" size={13} />
+      </a>
+      {copyFailed && <textarea className="studio-question" aria-label="预填问题" readOnly value={question} rows={6} />}
     </section>
   );
 }

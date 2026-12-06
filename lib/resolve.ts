@@ -80,13 +80,13 @@ export function mapProductUpload(files: File[]): {
   note: string;
 } {
   const names = files.map((file) => file.name.toLowerCase()).join(" ");
-  if (/沙团|puff|sand|圆团/.test(names)) {
+  if (/沙团|圆团|(?:^|[^a-z])(?:puff|sand)(?=$|[^a-z])/.test(names)) {
     return { productId: "puff", note: "按文件名映射到预设商品「沙团」。文件没有离开浏览器。" };
   }
-  if (/素猫|猫|cat|kit/.test(names)) {
+  if (/猫|(?:^|[^a-z])(?:cat|kit)(?=$|[^a-z])/.test(names)) {
     return { productId: "cat", note: "按文件名映射到预设商品「素猫」。文件没有离开浏览器。" };
   }
-  if (/夜针|兔|rabbit|gothic|哥特/.test(names)) {
+  if (/夜针|兔|哥特|(?:^|[^a-z])(?:rabbit|gothic)(?=$|[^a-z])/.test(names)) {
     return { productId: "rabbit", note: "按文件名映射到预设商品「夜针兔」。文件没有离开浏览器。" };
   }
   return {

@@ -1,6 +1,6 @@
 import { evaluateCulture } from "./rules";
 import { STEP_ORDER } from "./steps";
-import type { CaseFixture, Channel, Market, StepKey, StepRuntime } from "./types";
+import type { CaseFixture, Market, StepKey, StepRuntime } from "./types";
 
 export type PipelineUpdate = {
   steps: StepRuntime[];
@@ -9,7 +9,10 @@ export type PipelineUpdate = {
 
 function delay(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
-    const timer = setTimeout(resolve, ms);
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
     const onAbort = () => {
       clearTimeout(timer);
       reject(new DOMException("已停止", "AbortError"));
@@ -26,9 +29,6 @@ function clone(steps: StepRuntime[]) {
 export async function runPipeline(options: {
   fixture: CaseFixture;
   market: Market;
-  channel: Channel;
-  roughness: number;
-  pace: number;
   signal: AbortSignal;
   onUpdate: (update: PipelineUpdate) => void;
 }) {
@@ -53,7 +53,7 @@ export async function runPipeline(options: {
         elapsedMs: 0,
       };
       options.onUpdate({ steps: clone(steps), activeKey: spec.key });
-      await delay(280 * options.pace, options.signal);
+      await delay(280, options.signal);
       continue;
     }
 
@@ -61,30 +61,28 @@ export async function runPipeline(options: {
     options.onUpdate({ steps: clone(steps), activeKey: spec.key });
     const started = performance.now();
 
-    let duration = spec.ms;
-    if (spec.key === "fidelity" && fidelityFailed) duration = 2100;
-    if (spec.key === "culture" && culture.alcoholIntercepted) duration = 2300;
+    const duration = spec.ms;
 
     if (spec.key === "fidelity" && fidelityFailed) {
       steps[index].phase = "fail";
       options.onUpdate({ steps: clone(steps), activeKey: spec.key });
-      await delay(duration * 0.55 * options.pace, options.signal);
+      await delay(duration * 0.55, options.signal);
       steps[index].phase = "retry";
       options.onUpdate({ steps: clone(steps), activeKey: spec.key });
-      await delay(duration * 0.45 * options.pace, options.signal);
+      await delay(duration * 0.45, options.signal);
     } else if (spec.key === "culture" && culture.alcoholIntercepted) {
       steps[index].phase = "hit";
       options.onUpdate({ steps: clone(steps), activeKey: spec.key });
-      await delay(duration * 0.5 * options.pace, options.signal);
+      await delay(duration * 0.5, options.signal);
       steps[index].phase = "regen";
       options.onUpdate({ steps: clone(steps), activeKey: spec.key });
-      await delay(duration * 0.5 * options.pace, options.signal);
+      await delay(duration * 0.5, options.signal);
     } else {
       if (spec.key === "style" && options.fixture.skipSearch) {
         steps[index].phase = "own";
         options.onUpdate({ steps: clone(steps), activeKey: spec.key });
       }
-      await delay(duration * options.pace, options.signal);
+      await delay(duration, options.signal);
     }
 
     steps[index] = {

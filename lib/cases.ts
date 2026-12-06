@@ -2,14 +2,23 @@ import type {
   Caption,
   CaseFixture,
   CaseId,
+  StudioCaseConfig,
   Channel,
+  ChannelKey,
+  ChannelPreview,
+  StudioCaseId,
+  StudioPhotoCase,
+  ModelMode,
   Product,
   ProductId,
   RefPhoto,
   StereotypeImage,
   ZhihuCitation,
+  ZhihuHotspot,
 } from "./types";
-import { SNIPPETS, type Snippet } from "./zhihu";
+import {
+  BRAZIL_ASK_BODY, BRAZIL_ASK_TITLE, BRAZIL_ASK_URL, SNIPPETS, type Snippet,
+} from "./zhihu.ts";
 
 const LICENSE = "演示原创，为本仓库生成，可随演示使用";
 const PHOTO_SOURCE = "RawCam 演示图库 · 非实拍 · 非 Flickr";
@@ -549,4 +558,195 @@ export function getCase(id: CaseId) {
 
 export function refById(fixture: CaseFixture, id: string) {
   return fixture.refs.find((item) => item.id === id) ?? fixture.refs[0];
+}
+
+export const STUDIO_GAP_QUESTION = {
+  title: BRAZIL_ASK_TITLE,
+  body: BRAZIL_ASK_BODY,
+  url: BRAZIL_ASK_URL,
+  source: SNIPPETS.brazil,
+};
+
+const studioFormats: Record<ChannelKey, ChannelPreview["aspectRatio"]> = {
+  tiktok: "9/16",
+  pinterest: "2/3",
+  meta: "1/1",
+};
+
+function preview(platform: ChannelKey, copy: Omit<ChannelPreview, "aspectRatio" | "platform">): ChannelPreview {
+  return { platform, aspectRatio: studioFormats[platform], ...copy };
+}
+
+function hotspot(id: string, x: number, y: number, label: string, source: Snippet): ZhihuHotspot {
+  return { id, x, y, label, excerpt: source.excerpt, sourceTitle: source.title, sourceUrl: source.url };
+}
+
+const miniBlinds = { term: "mini-blinds", zhNote: "入住检查清单里提到的横向百叶窗。" };
+const rentalCarpet = { term: "carpeted rental", zhNote: "铺着地毯的出租屋，入住时会检查地毯状态。" };
+const bareWindow = { term: "bare window", zhNote: "租房个案里提到刚入住时还没安装窗帘。" };
+const unfurnishedRental = { term: "unfurnished rental", zhNote: "空租房，入住后再自行添置家具。" };
+const arabicCoffee = { term: "Arabic coffee", zhNote: "当地待客资料里提到的小杯阿拉伯咖啡。" };
+const everydayApartment = { term: "everyday apartment", zhNote: "资料中有居民入住普通公寓的个案。" };
+
+export const STUDIO_CASES = {
+  "us-bedroom": {
+    id: "us-bedroom",
+    tabLabel: "美国卧室",
+    titleEn: "American Bedroom",
+    productId: "rabbit",
+    productName: PRODUCTS.rabbit.name,
+    market: "us",
+    scene: "bedroom",
+    hasProfile: true,
+    images: {
+      base: CASES["us-bedroom"].results[0].src,
+      aiStereotype: usWithout[0].src,
+      blockedDraft: CASES["us-bedroom"].fidelityFailSrc,
+    },
+    sources: usRoom,
+    hotspots: [
+      hotspot("us-blinds", 72, 9, "租房百叶窗", SNIPPETS.moveIn),
+      hotspot("us-trim", 91, 31, "木质窗套", SNIPPETS.trim),
+      hotspot("us-carpet", 82, 84, "公寓地毯", SNIPPETS.moveIn),
+    ],
+    previews: [
+      preview("tiktok", {
+        copyEn: "POV: Night Stitch found the best light in a carpeted rental. Those mini-blinds set the mood.",
+        copyZh: "第一视角：夜针兔找到出租屋里光线最好的角落。地毯和百叶窗刚好衬出氛围。",
+        hashtags: ["#PlushTok", "#GothicPlush", "#RentalRoom"],
+        highlightedTerms: [rentalCarpet, miniBlinds],
+      }),
+      preview("pinterest", {
+        title: "Gothic Plush Rabbit in a Carpeted Rental Bedroom",
+        copyEn: "A black plush rabbit, soft carpet, and daylight through mini-blinds in a quiet bedroom corner.",
+        copyZh: "哥特风毛绒兔卧室布景。黑色毛绒兔、柔软地毯和透过百叶窗的日光。",
+        hashtags: ["#GothicPlush", "#BedroomDecor", "#RentalStyle"],
+        highlightedTerms: [rentalCarpet, miniBlinds],
+      }),
+      preview("meta", {
+        copyEn: "Meet Night Stitch, a gothic plush rabbit in a carpeted rental, framed by mini-blinds and soft window light.",
+        copyZh: "夜针兔坐在铺着地毯的出租屋里，百叶窗旁的日光衬出哥特风细节。",
+        hashtags: [],
+        highlightedTerms: [rentalCarpet, miniBlinds],
+      }),
+    ],
+  },
+  "jp-desk": {
+    id: "jp-desk",
+    tabLabel: "日本租房",
+    titleEn: "Japanese Rental Desk",
+    productId: "cat",
+    productName: PRODUCTS.cat.name,
+    market: "jp",
+    scene: "desk",
+    hasProfile: true,
+    images: {
+      base: CASES["jp-desk"].results[1].src,
+      aiStereotype: CASES["jp-desk"].without[0].src,
+    },
+    sources: jpDesk,
+    hotspots: [
+      hotspot("jp-window", 24, 22, "还没装窗帘的窗户", SNIPPETS.jpOsaka),
+      hotspot("jp-desk", 85, 60, "租客自添的家具", SNIPPETS.jpReal),
+      hotspot("jp-mat", 87, 80, "先添置一张垫子", SNIPPETS.jpMattress),
+    ],
+    previews: [
+      preview("tiktok", {
+        copyEn: "POV: You just moved into an unfurnished rental. A bare window, a little desk, and one plush roommate.",
+        copyZh: "第一视角：刚搬进空租房。一扇没装窗帘的窗、一张小桌子，还有一位毛绒室友。",
+        hashtags: ["#PlushTok", "#JapanRental", "#MoveInDay"],
+        highlightedTerms: [unfurnishedRental, bareWindow],
+      }),
+      preview("pinterest", {
+        title: "Japanese Rental Desk with an Oatmeal Plush Cat",
+        copyEn: "A compact folding desk beside a bare window in an unfurnished rental, with a soft oatmeal plush cat.",
+        copyZh: "日本租房的简约窗边书桌。空租房里，素猫坐在未装窗帘的窗边折叠桌上。",
+        hashtags: ["#SmallSpace", "#JapaneseRental", "#DeskDecor"],
+        highlightedTerms: [unfurnishedRental, bareWindow],
+      }),
+      preview("meta", {
+        copyEn: "Plain Kit brings a soft touch to an unfurnished rental, right beside the bare window.",
+        copyZh: "素猫坐在还没装窗帘的窗边，给空租房添上一点柔软。",
+        hashtags: [],
+        highlightedTerms: [unfurnishedRental, bareWindow],
+      }),
+    ],
+  },
+  "me-living": {
+    id: "me-living",
+    tabLabel: "中东风控",
+    titleEn: "Middle East Living Room",
+    productId: "puff",
+    productName: PRODUCTS.puff.name,
+    market: "me",
+    scene: "living",
+    hasProfile: true,
+    images: {
+      base: CASES["me-living"].results[0].src,
+      aiStereotype: CASES["me-living"].without[0].src,
+      blockedDraft: CASES["me-living"].blocked?.src,
+    },
+    sources: meApartment,
+    hotspots: [
+      hotspot("me-coffee", 69, 88, "阿拉伯小杯咖啡", SNIPPETS.smallCup),
+      hotspot("me-apartment", 86, 64, "普通公寓起居角", SNIPPETS.dubaiStudio),
+    ],
+    previews: [
+      preview("tiktok", {
+        copyEn: "POV: It's Arabic coffee time, and Sand Puff already has the best seat at the table.",
+        copyZh: "第一视角：到了喝阿拉伯咖啡的时间，沙团已经坐在桌上最好的位置。",
+        hashtags: ["#PlushTok", "#CoffeeCorner", "#ApartmentLife"],
+        highlightedTerms: [arabicCoffee],
+      }),
+      preview("pinterest", {
+        title: "Round Sand Plush in an Everyday Apartment Coffee Corner",
+        copyEn: "A textured side table, a small cup of Arabic coffee, and a round plush in warm window light.",
+        copyZh: "普通公寓里的咖啡角。带纹理的边桌上放着一小杯阿拉伯咖啡和圆滚滚的沙团。",
+        hashtags: ["#CoffeeCorner", "#ApartmentDecor", "#PlushToy"],
+        highlightedTerms: [everydayApartment, arabicCoffee],
+      }),
+      preview("meta", {
+        copyEn: "Meet Sand Puff beside a small cup of Arabic coffee in an everyday apartment living room.",
+        copyZh: "普通公寓的客厅里，沙团坐在一小杯阿拉伯咖啡旁边。",
+        hashtags: [],
+        highlightedTerms: [arabicCoffee, everydayApartment],
+      }),
+    ],
+  },
+  "br-gap": {
+    id: "br-gap",
+    tabLabel: "巴西缺口",
+    titleEn: "Brazil Knowledge Gap",
+    productId: null,
+    productName: "待补场景",
+    market: "br",
+    scene: "living",
+    hasProfile: false,
+    waitingSellersCount: 14,
+    images: null,
+    hotspots: [],
+    previews: [],
+  },
+} satisfies Record<StudioCaseId, StudioCaseConfig>;
+
+export function resolveStudioImage(config: StudioPhotoCase, mode: ModelMode) {
+  const castImage = config.images.byModel?.[mode];
+  return { src: castImage ?? config.images.base, fallback: mode !== "none" && !castImage };
+}
+
+export function selectedStudioPreviews(config: StudioCaseConfig, enabled: readonly ChannelKey[]) {
+  return config.previews.filter((preview) => enabled.includes(preview.platform));
+}
+
+export function visibleStudioHotspots(hotspots: readonly ZhihuHotspot[], split: number) {
+  return hotspots.filter((spot) => spot.x > split);
+}
+
+export function studioPreviewAspect(preview: ChannelPreview) {
+  const [width, height] = preview.aspectRatio.split("/").map(Number);
+  return width / height;
+}
+
+export function studioPreviewText(preview: ChannelPreview) {
+  return [preview.title, preview.copyEn, preview.hashtags.join(" ")].filter(Boolean).join("\n");
 }

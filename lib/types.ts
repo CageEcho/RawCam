@@ -4,6 +4,70 @@ export type Channel = "tiktok" | "meta" | "pinterest";
 export type ProductId = "rabbit" | "cat" | "puff";
 export type CaseId = "us-bedroom" | "jp-desk" | "me-living" | "own-room" | "us-yard";
 
+export type ChannelKey = Channel;
+export type ModelMode = "none" | "handheld" | "lifestyle";
+export type StudioScene = Exclude<Scene, "outdoor">;
+export type StudioPhotoId = "us-bedroom" | "jp-desk" | "me-living";
+export type StudioCaseId = StudioPhotoId | "br-gap";
+
+export interface ZhihuHotspot {
+  id: string;
+  /** Coordinates within the square comparison canvas, as percentages. */
+  x: number;
+  y: number;
+  label: string;
+  excerpt: string;
+  sourceTitle: string;
+  sourceUrl: string;
+}
+
+export interface ChannelPreview {
+  platform: ChannelKey;
+  aspectRatio: "9/16" | "2/3" | "1/1";
+  title?: string;
+  copyEn: string;
+  copyZh: string;
+  hashtags: string[];
+  highlightedTerms: { term: string; zhNote: string }[];
+}
+
+export interface StudioPhotoCase {
+  id: StudioPhotoId;
+  tabLabel: string;
+  titleEn: string;
+  productId: ProductId;
+  productName: string;
+  market: Exclude<Market, "br">;
+  scene: StudioScene;
+  hasProfile: true;
+  images: {
+    base: string;
+    aiStereotype: string;
+    byModel?: Partial<Record<ModelMode, string>>;
+    blockedDraft?: string;
+  };
+  sources: ZhihuCitation[];
+  hotspots: ZhihuHotspot[];
+  previews: ChannelPreview[];
+}
+
+export interface StudioGapCase {
+  id: "br-gap";
+  tabLabel: string;
+  titleEn: string;
+  productId: null;
+  productName: string;
+  market: "br";
+  scene: "living";
+  hasProfile: false;
+  waitingSellersCount: number;
+  images: null;
+  hotspots: [];
+  previews: [];
+}
+
+export type StudioCaseConfig = StudioPhotoCase | StudioGapCase;
+
 export type StepKey =
   | "parse"
   | "profile"

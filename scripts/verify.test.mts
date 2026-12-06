@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import * as cases from "../lib/cases.ts";
+import { STEP_ORDER } from "../lib/steps.ts";
 import { evaluateCulture } from "../lib/rules.ts";
 import { mapProductUpload, resolveCase } from "../lib/resolve.ts";
 import { injectXmp } from "../lib/xmp.ts";
@@ -47,4 +49,46 @@ test("case routing and culture rules stay preset", () => {
   assert.equal(unknown.productId, "rabbit");
   assert.match(unknown.note, /不会上传/);
   assert.equal(mapProductUpload([new File([new Uint8Array([1])], "沙团.jpg")]).productId, "puff");
+  assert.equal(mapProductUpload([new File([], "rawcam_cat_02.jpg")]).productId, "cat");
+  assert.equal(mapProductUpload([new File([], "vacation.jpg")]).productId, "rabbit");
+});
+
+test("studio presets connect visible sources, local photos, and selected channel crops", () => {
+  const { STUDIO_CASES, resolveStudioImage, selectedStudioPreviews, visibleStudioHotspots } = cases;
+  for (const id of ["us-bedroom", "jp-desk", "me-living"] as const) {
+    const fixture = STUDIO_CASES[id];
+    assert.equal(fixture.hasProfile, true);
+    assert.equal(new Set(fixture.sources.map((source) => source.url)).size, 3);
+    const assets = [fixture.images.base, fixture.images.aiStereotype];
+    if (id !== "jp-desk") assets.push(STUDIO_CASES[id].images.blockedDraft ?? "");
+    for (const src of assets) {
+      assert.ok(src.startsWith("/fixtures/"));
+      assert.ok(readFileSync(`public${src}`).length);
+    }
+    assert.deepEqual(fixture.previews.map(({ aspectRatio }) => aspectRatio), ["9/16", "2/3", "1/1"]);
+    assert.deepEqual(selectedStudioPreviews(fixture, ["meta", "tiktok"]).map(({ platform }) => platform), ["tiktok", "meta"]);
+    assert.deepEqual(selectedStudioPreviews(fixture, []), []);
+    assert.ok(fixture.hotspots.length >= 2 && fixture.hotspots.length <= 3);
+    assert.deepEqual(visibleStudioHotspots(fixture.hotspots, 100), []);
+    assert.deepEqual(visibleStudioHotspots(fixture.hotspots, 60), fixture.hotspots.filter((spot) => spot.x > 60));
+    for (const spot of fixture.hotspots) {
+      assert.ok(spot.x > 0 && spot.x < 100 && spot.y > 0 && spot.y < 100);
+      assert.ok(fixture.sources.some((source) => source.url === spot.sourceUrl && source.excerpt === spot.excerpt));
+    }
+  }
+  const bedroom = STUDIO_CASES["us-bedroom"];
+  assert.deepEqual(resolveStudioImage(bedroom, "handheld"), { src: bedroom.images.base, fallback: true });
+  assert.deepEqual(resolveStudioImage({
+    ...bedroom, images: { ...bedroom.images, byModel: { handheld: "/fixtures/example-handheld.jpg" } },
+  }, "handheld"), { src: "/fixtures/example-handheld.jpg", fallback: false });
+  assert.equal(STUDIO_CASES["br-gap"].hasProfile, false);
+  assert.equal(STUDIO_CASES["br-gap"].waitingSellersCount, 14);
+  assert.deepEqual(STUDIO_CASES["br-gap"].previews, []);
+});
+
+test("the studio pipeline holds checkpoints and fits within eight to ten seconds", () => {
+  const duration = STEP_ORDER.reduce((total, step) => total + step.ms, 0);
+  assert.ok(duration >= 8000 && duration <= 10000, `scheduled ${duration} ms`);
+  assert.ok(STEP_ORDER.find((step) => step.key === "culture").ms >= 1500);
+  assert.ok(STEP_ORDER.find((step) => step.key === "fidelity").ms >= 1500);
 });
