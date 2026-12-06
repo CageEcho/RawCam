@@ -53,12 +53,9 @@ export function StudioProgress({
   return (
     <section className="studio-pipeline" aria-labelledby="studio-pipeline-title">
       <div className="studio-pipeline-heading">
-        <div>
-          <h2 id="studio-pipeline-title">正在生成实景图</h2>
-          <p>本地演示 · {fixture.tabLabel} · {fixture.productName}</p>
-        </div>
+        <h2 id="studio-pipeline-title">正在生成实景图</h2>
         <button type="button" className="studio-button studio-button-secondary" onClick={onSkip}>
-          <FastForward size={15} aria-hidden="true" /> 快进 / 跳过
+          <FastForward size={15} aria-hidden="true" /> 跳过
         </button>
       </div>
       <ol className="studio-timeline" aria-label="十步演示进度">
@@ -76,10 +73,7 @@ export function StudioProgress({
       {showCheckpoint ? <Checkpoint fixture={fixture} resolved={resolved} /> : (
         <div className="studio-pipeline-live" role="status">
           <span className="studio-spinner" aria-hidden="true" />
-          <div>
-            <strong>{activeStep?.title ?? "载入成片"}</strong>
-            <p>{activeStep?.copy ?? "准备渠道预览…"}</p>
-          </div>
+          <strong>{activeStep?.title ?? "载入成片"}</strong>
         </div>
       )}
     </section>

@@ -1,12 +1,17 @@
-import { ChevronDown, CircleHelp, Clapperboard, ImagePlus, LayoutGrid, MapPin, Sparkles, UserRound } from "lucide-react";
+import { BedDouble, ChevronDown, ImagePlus, LampDesk, Sofa } from "lucide-react";
 import { CHANNEL_NAME, MARKET_LABEL, SCENE_LABEL } from "@/lib/labels";
 import type { ChannelKey, Market, ModelMode, StudioScene } from "@/lib/types";
+import { StudioChannelMark } from "./studio-channel-mark";
 
-const scenes: StudioScene[] = ["bedroom", "desk", "living"];
+const scenes = [
+  { value: "bedroom", Icon: BedDouble },
+  { value: "desk", Icon: LampDesk },
+  { value: "living", Icon: Sofa },
+] as const;
 const models: { value: ModelMode; label: string }[] = [
   { value: "none", label: "无模特" },
   { value: "handheld", label: "手持" },
-  { value: "lifestyle", label: "真人出镜" },
+  { value: "lifestyle", label: "真人" },
 ];
 const channels: ChannelKey[] = ["tiktok", "pinterest", "meta"];
 
@@ -17,7 +22,7 @@ export function StudioSettings({
 }: {
   productName: string;
   thumbnail?: string;
-  upload?: { name: string; caption: string };
+  upload?: { name: string; alternatePreset?: string };
   market: Market;
   scene: StudioScene;
   model: ModelMode;
@@ -34,16 +39,10 @@ export function StudioSettings({
   onGenerate: () => void;
 }) {
   return (
-    <aside className="studio-panel studio-settings" aria-labelledby="studio-settings-title">
-      <div className="studio-panel-heading">
-        <LayoutGrid size={17} aria-hidden="true" />
-        <h2 id="studio-settings-title">场景设置</h2>
-      </div>
+    <aside className="studio-panel studio-settings" aria-label="场景设置">
       <fieldset className="studio-fields" disabled={running} aria-label="生成参数">
         <div className="studio-field">
-          <label className="studio-field-label" htmlFor="studio-upload">
-            <ImagePlus size={14} aria-hidden="true" /> 商品图 <span>Product Image</span>
-          </label>
+          <label className="studio-field-label" htmlFor="studio-upload">Product Image</label>
           <label className="studio-upload">
             <input
               id="studio-upload"
@@ -60,17 +59,15 @@ export function StudioSettings({
             <span className="studio-thumbnail">
               {thumbnail ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={thumbnail} alt="当前商品缩略图" />
+                <img src={thumbnail} alt={upload?.name ?? productName} />
               ) : <ImagePlus size={23} aria-hidden="true" />}
             </span>
-            <span className="studio-upload-copy">
-              <strong title={upload?.name ?? productName}>{upload?.name ?? productName}</strong>
-              <span>{upload?.caption ?? "选择本地图片"}</span>
-            </span>
+            <span className="studio-upload-name" title={upload?.name}>{upload?.name ?? "Upload Image"}</span>
           </label>
+          {upload?.alternatePreset && <small className="studio-field-note">成片使用{upload.alternatePreset}预设</small>}
         </div>
         <label className="studio-field">
-          <span className="studio-field-label"><MapPin size={14} aria-hidden="true" /> 目标市场 <span>Market</span></span>
+          <span className="studio-field-label">Market</span>
           <span className="studio-select">
             <select value={market} onChange={(event) => onMarket(event.currentTarget.value as Market)}>
               {Object.entries(MARKET_LABEL).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -78,24 +75,20 @@ export function StudioSettings({
             <ChevronDown size={15} aria-hidden="true" />
           </span>
         </label>
-        <label className="studio-field">
-          <span className="studio-field-label"><Clapperboard size={14} aria-hidden="true" /> 具体场景 <span>Scene</span></span>
-          <span className="studio-select">
-            <select value={scene} onChange={(event) => onScene(event.currentTarget.value as StudioScene)}>
-              {scenes.map((item) => <option key={item} value={item}>{SCENE_LABEL[item]}</option>)}
-            </select>
-            <ChevronDown size={15} aria-hidden="true" />
-          </span>
-          {sceneFallback && (
-            <small className="studio-field-note">
-              <CircleHelp size={13} aria-hidden="true" /> 当前使用{SCENE_LABEL[sceneFallback]}预设素材。
-            </small>
-          )}
-        </label>
         <div className="studio-field">
-          <span className="studio-field-label" id="studio-model-label">
-            <UserRound size={14} aria-hidden="true" /> 人物出镜 <span>Model</span>
-          </span>
+          <span className="studio-field-label" id="studio-scenes-label">Scene</span>
+          <div className="studio-scene-options" role="group" aria-labelledby="studio-scenes-label">
+            {scenes.map(({ value, Icon }) => (
+              <button key={value} type="button" aria-pressed={scene === value} onClick={() => onScene(value)}>
+                <Icon size={19} aria-hidden="true" />
+                {SCENE_LABEL[value]}
+              </button>
+            ))}
+          </div>
+          {sceneFallback && <small className="studio-field-note">使用{SCENE_LABEL[sceneFallback]}预设</small>}
+        </div>
+        <div className="studio-field">
+          <span className="studio-field-label" id="studio-model-label">Model</span>
           <div className="studio-segments" role="group" aria-labelledby="studio-model-label">
             {models.map(({ value, label }) => (
               <button key={value} type="button" aria-pressed={value === model} onClick={() => onModel(value)}>
@@ -103,17 +96,14 @@ export function StudioSettings({
               </button>
             ))}
           </div>
-          {modelFallback && (
-            <small className="studio-field-note" role="status">
-              <CircleHelp size={13} aria-hidden="true" /> 缺少该模式的素材，已使用默认成片。
-            </small>
-          )}
+          {modelFallback && <small className="studio-field-note" role="status">使用默认成片</small>}
         </div>
         <div className="studio-field">
-          <span className="studio-field-label" id="studio-channels-label">投放渠道 <span>Channel</span></span>
+          <span className="studio-field-label" id="studio-channels-label">Channel</span>
           <div className="studio-channel-options" role="group" aria-labelledby="studio-channels-label">
             {channels.map((channel) => (
               <button key={channel} type="button" aria-pressed={enabledChannels.includes(channel)} onClick={() => onChannel(channel)}>
+                <StudioChannelMark channel={channel} />
                 {CHANNEL_NAME[channel]}
               </button>
             ))}
@@ -127,7 +117,7 @@ export function StudioSettings({
           onClick={onGenerate}
           disabled={running || !hasProfile}
         >
-          <Sparkles size={17} aria-hidden="true" /> {running ? "生成中…" : "Generate（生成）"}
+          {running ? "生成中…" : "Generate"}
         </button>
       </div>
     </aside>

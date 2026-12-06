@@ -605,9 +605,9 @@ export const STUDIO_CASES = {
     },
     sources: usRoom,
     hotspots: [
-      hotspot("us-blinds", 72, 9, "租房百叶窗", SNIPPETS.moveIn),
-      hotspot("us-trim", 91, 31, "木质窗套", SNIPPETS.trim),
-      hotspot("us-carpet", 82, 84, "公寓地毯", SNIPPETS.moveIn),
+      hotspot("us-blinds", 72, 8, "租房百叶窗", SNIPPETS.moveIn),
+      hotspot("us-trim", 91, 37, "木质窗套", SNIPPETS.trim),
+      hotspot("us-carpet", 85, 93, "公寓地毯", SNIPPETS.moveIn),
     ],
     previews: [
       preview("tiktok", {
@@ -646,9 +646,9 @@ export const STUDIO_CASES = {
     },
     sources: jpDesk,
     hotspots: [
-      hotspot("jp-window", 24, 22, "还没装窗帘的窗户", SNIPPETS.jpOsaka),
-      hotspot("jp-desk", 85, 60, "租客自添的家具", SNIPPETS.jpReal),
-      hotspot("jp-mat", 87, 80, "先添置一张垫子", SNIPPETS.jpMattress),
+      hotspot("jp-window", 24, 10, "还没装窗帘的窗户", SNIPPETS.jpOsaka),
+      hotspot("jp-desk", 85, 63, "租客自添的家具", SNIPPETS.jpReal),
+      hotspot("jp-mat", 87, 89, "先添置一张垫子", SNIPPETS.jpMattress),
     ],
     previews: [
       preview("tiktok", {
@@ -688,8 +688,8 @@ export const STUDIO_CASES = {
     },
     sources: meApartment,
     hotspots: [
-      hotspot("me-coffee", 69, 88, "阿拉伯小杯咖啡", SNIPPETS.smallCup),
-      hotspot("me-apartment", 86, 64, "普通公寓起居角", SNIPPETS.dubaiStudio),
+      hotspot("me-coffee", 69, 85, "阿拉伯小杯咖啡", SNIPPETS.smallCup),
+      hotspot("me-apartment", 86, 51, "普通公寓起居角", SNIPPETS.dubaiStudio),
     ],
     previews: [
       preview("tiktok", {

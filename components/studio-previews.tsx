@@ -1,8 +1,9 @@
-import { Copy, Download, ImageOff, PanelsTopLeft } from "lucide-react";
+import { Download } from "lucide-react";
 import { studioPreviewAspect } from "@/lib/cases";
 import { CHANNEL_NAME } from "@/lib/labels";
 import type { ChannelKey, ChannelPreview } from "@/lib/types";
 import { RoughPhoto } from "./rough-photo";
+import { StudioChannelMark } from "./studio-channel-mark";
 
 function HighlightedCopy({ text, terms }: { text: string; terms: ChannelPreview["highlightedTerms"] }) {
   if (terms.length === 0) return text;
@@ -29,8 +30,7 @@ export function StudioPreviews({
   return (
     <aside className="studio-panel studio-previews" aria-labelledby="studio-previews-title">
       <div className="studio-panel-heading studio-previews-heading">
-        <PanelsTopLeft size={17} aria-hidden="true" />
-        <h2 id="studio-previews-title">预览与文案 <span>(Social Media Previews)</span></h2>
+        <h2 id="studio-previews-title">Social Media Previews</h2>
       </div>
       <div className="studio-preview-list">
         {imageSrc ? previews.map((preview) => {
@@ -38,10 +38,11 @@ export function StudioPreviews({
           return (
             <article key={preview.platform} className="studio-channel" data-platform={preview.platform}>
               <header className="studio-channel-heading">
-                <h3><span aria-hidden="true" />{name}</h3>
+                <h3><StudioChannelMark channel={preview.platform} />{name}</h3>
                 <span>{preview.aspectRatio.replace("/", ":")}</span>
               </header>
-              <div className="studio-channel-content">
+              <div className="studio-channel-media">
+                <span className="studio-channel-backdrop" style={{ backgroundImage: `url("${imageSrc}")` }} aria-hidden="true" />
                 <RoughPhoto
                   className="studio-channel-photo"
                   src={imageSrc}
@@ -49,24 +50,24 @@ export function StudioPreviews({
                   aspect={studioPreviewAspect(preview)}
                   alt={`${name} 渠道裁切预览`}
                 />
-                <div className="studio-channel-copy">
-                  {preview.title && (
-                    <p className="studio-copy-title" lang="en">
-                      <HighlightedCopy text={preview.title} terms={preview.highlightedTerms} />
-                    </p>
-                  )}
-                  <p lang="en"><HighlightedCopy text={preview.copyEn} terms={preview.highlightedTerms} /></p>
-                  {preview.hashtags.length > 0 && (
-                    <ul className="studio-hashtags" lang="en" aria-label="标签">
-                      {preview.hashtags.map((tag) => <li key={tag}>{tag}</li>)}
-                    </ul>
-                  )}
-                  <p className="studio-translation">{preview.copyZh}</p>
-                </div>
+              </div>
+              <div className="studio-channel-copy">
+                {preview.title && (
+                  <p className="studio-copy-title" lang="en">
+                    <HighlightedCopy text={preview.title} terms={preview.highlightedTerms} />
+                  </p>
+                )}
+                <p lang="en"><HighlightedCopy text={preview.copyEn} terms={preview.highlightedTerms} /></p>
+                {preview.hashtags.length > 0 && (
+                  <ul className="studio-hashtags" lang="en" aria-label="标签">
+                    {preview.hashtags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                )}
+                <p className="studio-translation">{preview.copyZh}</p>
               </div>
               <footer className="studio-channel-actions">
                 <button className="studio-button studio-button-small" type="button" aria-label={`Copy Text · ${name}`} onClick={() => onCopy(preview)}>
-                  <Copy size={13} aria-hidden="true" /> Copy Text
+                  Copy Text
                 </button>
                 <button
                   className="studio-button studio-button-small studio-icon-button"
@@ -83,10 +84,7 @@ export function StudioPreviews({
           );
         }) : null}
         {(!imageSrc || previews.length === 0) && (
-          <div className="studio-previews-empty">
-            <ImageOff size={22} strokeWidth={1.65} aria-hidden="true" />
-            <p>{imageSrc ? "在左侧勾选渠道，查看预览与文案。" : "待补齐实景档案后开放预览。"}</p>
-          </div>
+          <p className="studio-previews-empty">{imageSrc ? "未选择渠道" : "暂无预览"}</p>
         )}
       </div>
     </aside>

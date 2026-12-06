@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight } from "lucide-react";
+import { ChevronsLeftRight } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { RoughPhoto } from "./rough-photo";
 
@@ -21,7 +21,7 @@ export function Compare({
   rightLabel?: string;
   renderAfter?: (split: number) => ReactNode;
 }) {
-  const [position, setPosition] = useState(42);
+  const [position, setPosition] = useState(50);
 
   return (
     <div className="studio-compare" style={{ aspectRatio: aspect }}>
@@ -29,13 +29,14 @@ export function Compare({
       <div className="compare-before" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={polished} alt="普通 AI 刻板样板间" />
-        <span aria-hidden="true" className="compare-label compare-label-before">{leftLabel}</span>
-      </div>
-      <div className="compare-after-label" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
-        <span aria-hidden="true" className="compare-label compare-label-after">{rightLabel}</span>
       </div>
       <div aria-hidden="true" className="compare-divider" style={{ left: `${position}%` }}>
-        <span><ArrowLeftRight size={14} /></span>
+        {position > 17 && position < 83 && (
+          <div className="compare-caption">
+            <span>{leftLabel}</span><span>{rightLabel}</span>
+          </div>
+        )}
+        <span className="compare-handle"><ChevronsLeftRight size={23} /></span>
       </div>
       <input
         type="range"

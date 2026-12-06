@@ -1,4 +1,4 @@
-import { BookOpenCheck, SlidersHorizontal } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { PipelineUpdate } from "@/lib/pipeline";
 import type { StudioCaseConfig } from "@/lib/types";
@@ -6,6 +6,8 @@ import { Compare } from "./compare";
 import { KnowledgeGap } from "./knowledge-gap";
 import { StudioHotspots } from "./studio-hotspots";
 import { StudioProgress } from "./studio-progress";
+
+const comparisonAspect = 1.44;
 
 export function StudioCanvas({
   fixture, imageSrc, roughness, progress, onRoughness, onSkip, onToast,
@@ -21,20 +23,18 @@ export function StudioCanvas({
   const photo = fixture.hasProfile && imageSrc ? fixture : null;
 
   return (
-    <main className="studio-panel studio-canvas" aria-labelledby="studio-case-title">
+    <main
+      className="studio-canvas"
+      aria-labelledby="studio-case-title"
+      style={{ "--comparison-aspect": comparisonAspect } as CSSProperties}
+    >
       <header className="studio-canvas-heading">
-        <div>
-          <h1 id="studio-case-title">{fixture.tabLabel}</h1>
-          <p lang="en">{fixture.titleEn}</p>
-        </div>
-        {photo ? (
-          <span
-            className="studio-profile-badge"
-            title="来源为项目本地保存的知乎搜索摘要。"
-          >
-            <BookOpenCheck size={15} aria-hidden="true" /> 已匹配知乎真实档案 · {photo.sources.length} 条出处
+        <h1 id="studio-case-title">{fixture.tabLabel} <span lang="en">({fixture.titleEn})</span></h1>
+        {photo && (
+          <span className="studio-profile-badge" title="知乎来源">
+            <BookOpen size={14} aria-hidden="true" /> {photo.sources.length} 条出处
           </span>
-        ) : <span className="studio-profile-badge studio-profile-missing">待补充实景档案</span>}
+        )}
       </header>
       {photo && imageSrc ? (
         <>
@@ -45,9 +45,9 @@ export function StudioCanvas({
                 polished={photo.images.aiStereotype}
                 raw={imageSrc}
                 amount={roughness}
-                aspect={1}
-                leftLabel="AI 样板间"
-                rightLabel="粗糙相机"
+                aspect={comparisonAspect}
+                leftLabel="Before"
+                rightLabel="After"
                 renderAfter={imageSrc === photo.images.base
                   ? (split) => <StudioHotspots hotspots={photo.hotspots} split={split} />
                   : undefined}
@@ -61,10 +61,8 @@ export function StudioCanvas({
           </div>
           <div className="studio-canvas-footer">
             <div className="studio-roughness">
-              <label htmlFor="studio-roughness">
-                <SlidersHorizontal size={17} aria-hidden="true" />
-                <span>粗糙度 <small>Roughness</small></span>
-              </label>
+              <label htmlFor="studio-roughness">粗糙度</label>
+              <output htmlFor="studio-roughness">{roughness}%</output>
               <input
                 id="studio-roughness"
                 type="range"
@@ -74,7 +72,6 @@ export function StudioCanvas({
                 style={{ "--roughness": `${roughness}%` } as CSSProperties}
                 onChange={(event) => onRoughness(event.currentTarget.valueAsNumber)}
               />
-              <output htmlFor="studio-roughness">{roughness}%</output>
             </div>
           </div>
         </>

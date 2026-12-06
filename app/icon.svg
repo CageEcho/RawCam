@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#8f2d2a"/>
-  <text x="16" y="22" text-anchor="middle" font-size="16" fill="#f6f1e8" font-family="serif">粗</text>
+  <rect width="32" height="32" rx="8" fill="#0066e8"/>
+  <circle cx="16" cy="16" r="9" fill="#0d4caa"/>
+  <circle cx="16" cy="16" r="5" fill="#fff"/>
 </svg>

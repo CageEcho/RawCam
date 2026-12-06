@@ -59,9 +59,7 @@ export function Workspace() {
   const previews = selectedStudioPreviews(fixture, channels);
   const uploadPreview = upload ? {
     name: upload.name,
-    caption: fixture.hasProfile && fixture.productId !== upload.productId
-      ? `本机预览 · 成片用${fixture.productName}预设`
-      : "本机预览",
+    alternatePreset: fixture.hasProfile && fixture.productId !== upload.productId ? fixture.productName : undefined,
   } : undefined;
   const exportDisabled = !image || previews.length === 0 || !!progress || !!exporting;
 

@@ -1,4 +1,4 @@
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, MapPin, X } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { visibleStudioHotspots } from "@/lib/cases";
 import type { ZhihuHotspot } from "@/lib/types";
@@ -49,7 +49,9 @@ export function StudioHotspots({ hotspots, split }: { hotspots: ZhihuHotspot[]; 
                     current?.id === spot.id && current.pinned ? null : { id: spot.id, pinned: true }
                   ));
                 }}
-              />
+              >
+                <MapPin size={24} aria-hidden="true" />
+              </button>
             </div>
             {open && (
               <aside
@@ -69,8 +71,7 @@ export function StudioHotspots({ hotspots, split }: { hotspots: ZhihuHotspot[]; 
                     <X size={16} aria-hidden="true" />
                   </button>
                 </div>
-                <small>知乎原帖 · 本地保存的搜索摘要</small>
-                <blockquote>{spot.excerpt}</blockquote>
+                <blockquote cite={spot.sourceUrl} title="知乎搜索摘要">{spot.excerpt}</blockquote>
                 <a href={spot.sourceUrl} target="_blank" rel="noreferrer">
                   <span>{spot.sourceTitle}</span><ArrowUpRight size={14} aria-hidden="true" />
                 </a>

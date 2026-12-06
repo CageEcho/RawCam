@@ -12,7 +12,7 @@ export type StudioCaseId = StudioPhotoId | "br-gap";
 
 export interface ZhihuHotspot {
   id: string;
-  /** Coordinates within the square comparison canvas, as percentages. */
+  /** Coordinates within the landscape comparison crop, as percentages. */
   x: number;
   y: number;
   label: string;
