@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env.*
+.vefaas/
+.DS_Store
+docs/
+scripts/

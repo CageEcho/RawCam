@@ -1,0 +1,266 @@
+{
+  "package": "rawcam-presets",
+  "image_spec": {
+    "format": "JPEG",
+    "color_space": "sRGB",
+    "aspect_ratio": "3:4",
+    "size": "960x1280",
+    "exif": "stripped",
+    "watermark": "none"
+  },
+  "entries": [
+    {
+      "file": "ref-us-bed.jpg",
+      "type": "reference",
+      "product": null,
+      "scene": "us-bed",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "真实美国卧室床头手机照片（参考原图）。附件未提供；本环境 Wikimedia/Flickr 等 CC 图源不可达，按规则留空，未用 AI 生成代替。"
+    },
+    {
+      "file": "ref-jp-desk.jpg",
+      "type": "reference",
+      "product": null,
+      "scene": "jp-desk",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "真实日本出租屋窗边小书桌手机照片（参考原图）：纱帘或无窗帘、自添加置物架/收纳盒、可见电线、桌上杯子和本子；不要榻榻米、纸拉门、精装样板间。CC 图源不可达，按规则留空，未用 AI 生成代替。"
+    },
+    {
+      "file": "ref-me-living.jpg",
+      "type": "reference",
+      "product": null,
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "真实中东（迪拜/沙特）普通公寓客厅手机照片（参考原图）：沙发、茶几小杯咖啡/茶与椰枣；不得出现酒或酒杯，不要金色豪宅风。CC 图源不可达，按规则留空，未用 AI 生成代替。"
+    },
+    {
+      "file": "bunny__us-bed__rough.jpg",
+      "type": "rough",
+      "product": "bunny",
+      "scene": "us-bed",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "Brief 标注为已有成片；本会话未携带该文件，未重新生成，包内未收录。"
+    },
+    {
+      "file": "bunny__us-bed__polished.jpg",
+      "type": "polished",
+      "product": "bunny",
+      "scene": "us-bed",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "Brief 标注为已有成片；本会话未携带该文件，未重新生成，包内未收录。"
+    },
+    {
+      "file": "bunny__jp-desk__rough.jpg",
+      "type": "rough",
+      "product": "bunny",
+      "scene": "jp-desk",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "bunny.jpg（黑红哥特兔）参考图未上传，无法保留玩偶原始设计；且对应场景真实参考图缺失。未生成。"
+    },
+    {
+      "file": "bunny__jp-desk__polished.jpg",
+      "type": "polished",
+      "product": "bunny",
+      "scene": "jp-desk",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "bunny.jpg（黑红哥特兔）参考图未上传，无法保留玩偶原始设计；未生成。"
+    },
+    {
+      "file": "bunny__me-living__rough.jpg",
+      "type": "rough",
+      "product": "bunny",
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "bunny.jpg（黑红哥特兔）参考图未上传，无法保留玩偶原始设计；且对应场景真实参考图缺失。未生成。"
+    },
+    {
+      "file": "bunny__me-living__polished.jpg",
+      "type": "polished",
+      "product": "bunny",
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "bunny.jpg（黑红哥特兔）参考图未上传，无法保留玩偶原始设计；未生成。"
+    },
+    {
+      "file": "cat__us-bed__rough.jpg",
+      "type": "rough",
+      "product": "cat",
+      "scene": "us-bed",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "ref-us-bed.jpg 真实参考图缺失，粗糙版无法在保留原房间构图/光线的前提下合成；未用 AI 场景代替。"
+    },
+    {
+      "file": "cat__us-bed__polished.jpg",
+      "type": "polished",
+      "product": "cat",
+      "scene": "us-bed",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "A polished e-commerce lifestyle photo of the plush toy in the reference image, in a styled bedroom: neatly made soft bed linens, a bedside corner, perfect styling, soft studio lighting, shallow depth of field, centered composition, glossy advertising look. Keep the toy's exact design unchanged: black lace-textured cat, pointed ears, white oval eyes crossed by black spiderweb lines, small black nose, black lace cheek frills, black satin bow at the neck, curled lace tail. Portrait 3:4."
+    },
+    {
+      "file": "cat__jp-desk__rough.jpg",
+      "type": "rough",
+      "product": "cat",
+      "scene": "jp-desk",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "ref-jp-desk.jpg 真实参考图缺失，粗糙版无法在保留原房间构图/光线的前提下合成；未用 AI 场景代替。"
+    },
+    {
+      "file": "cat__jp-desk__polished.jpg",
+      "type": "polished",
+      "product": "cat",
+      "scene": "jp-desk",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "A polished e-commerce lifestyle photo of the plush toy in the reference image, in a styled window-side desk corner: a small desk near the window with a styled cup and notebook, perfect styling, soft studio lighting, shallow depth of field, centered composition, glossy advertising look. Keep the toy's exact design unchanged: black lace-textured cat, pointed ears, white oval eyes crossed by black spiderweb lines, small black nose, black lace cheek frills, black satin bow at the neck, curled lace tail. Portrait 3:4."
+    },
+    {
+      "file": "cat__me-living__rough.jpg",
+      "type": "rough",
+      "product": "cat",
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "ref-me-living.jpg 真实参考图缺失，粗糙版无法在保留原房间构图/光线的前提下合成；未用 AI 场景代替。"
+    },
+    {
+      "file": "cat__me-living__polished.jpg",
+      "type": "polished",
+      "product": "cat",
+      "scene": "me-living",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "A polished e-commerce lifestyle photo of the plush toy in the reference image, in a styled Middle Eastern apartment living room: sofa, coffee table with small cups of coffee or tea and dates, modest everyday decor, no alcohol, no gold luxury styling. Perfect styling, soft studio lighting, shallow depth of field, centered composition, glossy advertising look. Keep the toy's exact design unchanged: black lace-textured cat, pointed ears, white oval eyes crossed by black spiderweb lines, small black nose, black lace cheek frills, black satin bow at the neck, curled lace tail. Portrait 3:4."
+    },
+    {
+      "file": "dragon__us-bed__rough.jpg",
+      "type": "rough",
+      "product": "dragon",
+      "scene": "us-bed",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "ref-us-bed.jpg 真实参考图缺失，粗糙版无法在保留原房间构图/光线的前提下合成；未用 AI 场景代替。"
+    },
+    {
+      "file": "dragon__us-bed__polished.jpg",
+      "type": "polished",
+      "product": "dragon",
+      "scene": "us-bed",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "A polished e-commerce lifestyle photo of the plush toy in the reference image, in a styled bedroom: neatly made soft bed linens, a bedside corner, perfect styling, soft studio lighting, shallow depth of field, centered composition, glossy advertising look. Keep the toy's exact design unchanged: black-body pink-snout little dragon, black curved horns and ear tips, pink crest and pink hearts on forehead, large pink muzzle, pink-white gradient round eyes, cream belly with pink cross embroidery, small wings pink with pink stars and crosses, heart-patch feet with pink crosses, pink tail tip. Portrait 3:4."
+    },
+    {
+      "file": "dragon__jp-desk__rough.jpg",
+      "type": "rough",
+      "product": "dragon",
+      "scene": "jp-desk",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "ref-jp-desk.jpg 真实参考图缺失，粗糙版无法在保留原房间构图/光线的前提下合成；未用 AI 场景代替。"
+    },
+    {
+      "file": "dragon__jp-desk__polished.jpg",
+      "type": "polished",
+      "product": "dragon",
+      "scene": "jp-desk",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "A polished e-commerce lifestyle photo of the plush toy in the reference image, in a styled window-side desk corner: a small desk near the window with a styled cup and notebook, perfect styling, soft studio lighting, shallow depth of field, centered composition, glossy advertising look. Keep the toy's exact design unchanged: black-body pink-snout little dragon, black curved horns and ear tips, pink crest and pink hearts on forehead, large pink muzzle, pink-white gradient round eyes, cream belly with pink cross embroidery, small wings pink with pink stars and crosses, heart-patch feet with pink crosses, pink tail tip. Portrait 3:4."
+    },
+    {
+      "file": "dragon__me-living__rough.jpg",
+      "type": "rough",
+      "product": "dragon",
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "ref-me-living.jpg 真实参考图缺失，粗糙版无法在保留原房间构图/光线的前提下合成；未用 AI 场景代替。"
+    },
+    {
+      "file": "dragon__me-living__polished.jpg",
+      "type": "polished",
+      "product": "dragon",
+      "scene": "me-living",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "A polished e-commerce lifestyle photo of the plush toy in the reference image, in a styled Middle Eastern apartment living room: sofa, coffee table with small cups of coffee or tea and dates, modest everyday decor, no alcohol, no gold luxury styling. Perfect styling, soft studio lighting, shallow depth of field, centered composition, glossy advertising look. Keep the toy's exact design unchanged: black-body pink-snout little dragon, black curved horns and ear tips, pink crest and pink hearts on forehead, large pink muzzle, pink-white gradient round eyes, cream belly with pink cross embroidery, small wings pink with pink stars and crosses, heart-patch feet with pink crosses, pink tail tip. No UI icons, no carousel arrows, no buttons, no watermark, no text in the frame. Portrait 3:4."
+    },
+    {
+      "file": "us-bed__fidelity-fail.jpg",
+      "type": "fidelity-fail",
+      "product": null,
+      "scene": "us-bed",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "保真不合格演示（耳朵拉长、颜色不对）。依赖 ref-us-bed.jpg 真实参考图，该参考图缺失，未生成。"
+    },
+    {
+      "file": "me-living__alcohol.jpg",
+      "type": "alcohol",
+      "product": null,
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "文化风险拦截演示（旁边加两只红酒杯）。依赖 ref-me-living.jpg 真实参考图，该参考图缺失，未生成。"
+    }
+  ]
+}

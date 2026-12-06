@@ -12,6 +12,8 @@ export function Compare({
   leftLabel = "无档案",
   rightLabel = "有档案",
   renderAfter,
+  rawPosition,
+  polishedPosition,
 }: {
   polished: string;
   raw: string;
@@ -20,15 +22,17 @@ export function Compare({
   leftLabel?: string;
   rightLabel?: string;
   renderAfter?: (split: number) => ReactNode;
+  rawPosition?: string;
+  polishedPosition?: string;
 }) {
   const [position, setPosition] = useState(50);
 
   return (
     <div className="studio-compare" style={{ aspectRatio: aspect }}>
-      <RoughPhoto src={raw} alt="粗糙相机实景图" amount={amount} fill />
+      <RoughPhoto src={raw} alt="粗糙相机实景图" amount={amount} fill position={rawPosition} />
       <div className="compare-before" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={polished} alt="普通 AI 刻板样板间" />
+        <img src={polished} alt="普通 AI 刻板样板间" style={{ objectPosition: polishedPosition }} />
       </div>
       <div aria-hidden="true" className="compare-divider" style={{ left: `${position}%` }}>
         {position > 17 && position < 83 && (

@@ -92,3 +92,20 @@ test("the studio pipeline holds checkpoints and fits within eight to ten seconds
   assert.ok(STEP_ORDER.find((step) => step.key === "culture").ms >= 1500);
   assert.ok(STEP_ORDER.find((step) => step.key === "fidelity").ms >= 1500);
 });
+
+
+test("preset shots and reference photos exist on disk", async () => {
+  const { existsSync } = await import("node:fs");
+  const presets = await import("../lib/presets.ts");
+  for (const product of Object.values(presets.PRESET_PRODUCTS)) {
+    assert.ok(existsSync(`public${product.thumbnail}`), `${product.id} thumbnail`);
+  }
+  for (const reference of Object.values(presets.REFERENCE_PHOTOS)) {
+    assert.ok(existsSync(`public${reference.photo}`), `${reference.id} photo`);
+    assert.ok(presets.MARKET_REFERENCES[reference.market].includes(reference.id));
+  }
+  for (const [key, shot] of Object.entries(presets.PRESET_SHOTS)) {
+    assert.ok(existsSync(`public${shot.rough}`), `${key} rough`);
+    assert.ok(existsSync(`public${shot.polished}`), `${key} polished`);
+  }
+});

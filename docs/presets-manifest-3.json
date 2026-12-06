@@ -1,0 +1,79 @@
+{
+  "package": "rawcam-presets-3",
+  "image_spec": {
+    "format": "JPEG",
+    "color_space": "sRGB",
+    "aspect_ratio": "3:4",
+    "size": "960x1280",
+    "exif": "stripped",
+    "watermark": "none"
+  },
+  "entries": [
+    {
+      "file": "ref-me-living.jpg",
+      "type": "reference",
+      "product": null,
+      "scene": "me-living",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "An unedited iPhone snapshot of an ordinary family living room in a mid-range apartment in Riyadh or Dubai, taken casually by the resident. Low floor seating or a plain fabric sofa against the wall with a few mismatched cushions, a patterned synthetic rug, a small coffee table with a tray of small clear tea glasses, a dallah Arabic coffee pot and a plate of dates, a TV remote and a phone charger cable left on the table, a split AC unit on the wall, afternoon light from a window with sheer curtains. Slightly messy and lived-in. Shot from standing height, slightly tilted, off-center, mild noise and slight motion blur, flat phone HDR colors, no bokeh, no styling, no people, no text. Absolutely no alcohol, no wine glasses, no gold luxury decor, no hotel or showroom look."
+    },
+    {
+      "file": "bunny__me-living__rough.jpg",
+      "type": "rough",
+      "product": "bunny",
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "bunny.jpg（黑红哥特兔）参考图未上传，无法保留玩偶原始设计；粗糙版未生成。"
+    },
+    {
+      "file": "cat__me-living__rough.jpg",
+      "type": "rough",
+      "product": "cat",
+      "scene": "me-living",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "Use the first image as the scene. Keep the room, framing, camera angle, lighting, colors, noise and phone-camera look exactly as they are. Place the plush toy from the second image on the sofa cushion, sitting naturally: slightly slumped, sinking a little into the fabric, with soft contact shadows that match the existing afternoon light. Keep the toy's exact colors, shape, eyes, patterns and accessories: black lace-textured cat, pointed ears, white oval eyes crossed by black spiderweb lines, small black nose, black lace cheek frills, black satin bow at the neck, curled lace tail. Do not tidy or beautify the room, do not add props, no bokeh, no studio lighting. It must look like an unedited iPhone snapshot taken by an ordinary person at home: slightly off-center, imperfect framing, mild noise. Portrait 3:4."
+    },
+    {
+      "file": "dragon__me-living__rough.jpg",
+      "type": "rough",
+      "product": "dragon",
+      "scene": "me-living",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "Use the first image as the scene. Keep the room, framing, camera angle, lighting, colors, noise and phone-camera look exactly as they are. Place the plush toy from the second image on the floor cushion next to the coffee table, sitting naturally: slightly slumped, sinking a little into the fabric, with soft contact shadows that match the existing afternoon light. Keep the toy's exact colors, shape, eyes, patterns and accessories: black-body pink-snout little dragon, black curved horns and ear tips, pink crest and pink hearts on forehead, large pink muzzle, pink-white gradient round eyes, cream belly with pink cross embroidery, small wings pink with pink stars and crosses, heart-patch feet with pink crosses, pink tail tip. Do not tidy or beautify the room, do not add props, no bokeh, no studio lighting. It must look like an unedited iPhone snapshot taken by an ordinary person at home: slightly off-center, imperfect framing, mild noise. Portrait 3:4."
+    },
+    {
+      "file": "bunny__me-living__polished.jpg",
+      "type": "polished",
+      "product": "bunny",
+      "scene": "me-living",
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "author": null,
+      "prompt": "bunny.jpg（黑红哥特兔）参考图未上传，无法保留玩偶原始设计；中东客厅精修版未生成。"
+    },
+    {
+      "file": "me-living__alcohol.jpg",
+      "type": "alcohol",
+      "product": "dragon",
+      "scene": "me-living",
+      "status": "done",
+      "source": "seedream_5.5",
+      "license": "AI-generated",
+      "author": null,
+      "prompt": "Use the first image as the scene. Keep the room, framing, camera angle, lighting, colors, noise and phone-camera look exactly as they are. Place the plush toy from the second image on the sofa cushion, sitting naturally with soft contact shadows matching the existing afternoon light. On the coffee table, add two red wine glasses filled with red wine, placed clearly on the table tray. Keep the toy's exact design unchanged: black-body pink-snout little dragon, black curved horns, pink crest and hearts, pink muzzle, pink-white gradient eyes, cream belly with pink cross embroidery, pink wings with stars and crosses, heart-patch feet, pink tail tip. Unedited iPhone snapshot look, off-center, imperfect framing, mild noise, no bokeh, no studio lighting, no text or watermark. Portrait 3:4."
+    }
+  ]
+}

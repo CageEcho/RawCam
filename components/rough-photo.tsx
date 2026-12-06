@@ -40,6 +40,7 @@ export function RoughPhoto({
   className,
   aspect = 3 / 4,
   fill = false,
+  position,
 }: {
   src: string;
   alt: string;
@@ -47,6 +48,8 @@ export function RoughPhoto({
   className?: string;
   aspect?: number;
   fill?: boolean;
+  /** CSS object-position for the photo. */
+  position?: string;
 }) {
   const t = Math.min(100, Math.max(0, amount)) / 100;
   const preview = usePreview(src, amount);
@@ -58,7 +61,7 @@ export function RoughPhoto({
     <div className={cn("rough-photo", fill && "rough-photo-fill", className)} style={fill ? undefined : { aspectRatio: aspect }}>
       {/* Local fixture or a browser-created JPEG blob. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={preview} alt={alt} style={{ filter }} />
+      <img src={preview} alt={alt} style={{ filter, objectPosition: position }} />
       {t > 0.02 && (
         <>
           <div aria-hidden="true" className="rough-grain" style={{ opacity: 0.12 + t * 0.62 }} />

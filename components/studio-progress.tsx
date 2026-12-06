@@ -16,21 +16,21 @@ function Checkpoint({ fixture, resolved }: { fixture: StudioPhotoCase; resolved:
         <figure data-current={!resolved}>
           <div className="studio-checkpoint-image">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={draft} alt={culture ? "含酒瓶和酒杯的拦截稿" : "耳朵被拉长、领子丢失的初稿"} />
+            <img src={draft} alt={culture ? "茶几上出现酒杯的拦截稿" : "商品比例被拉长的初稿"} />
             <span className="studio-stamp">{culture ? "已拦截 · 涉酒禁忌" : "已丢弃"}</span>
           </div>
-          <figcaption>{culture ? "风险草稿 · 酒瓶与高脚杯" : "第 1 次生成 · 耳朵拉长／领子丢失"}</figcaption>
+          <figcaption>{culture ? "风险草稿 · 茶几上出现红酒杯" : "第 1 次生成 · 商品比例变形"}</figcaption>
         </figure>
         <span className="studio-checkpoint-arrow" aria-hidden="true"><ArrowRight size={19} /></span>
         <figure data-current={resolved}>
           <div className="studio-checkpoint-image">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={fixture.images.base} alt={culture ? "替换为小杯阿拉伯咖啡的合规稿" : "耳形与蕾丝领恢复的重试成片"} />
+            <img src={fixture.images.base} alt={culture ? "去掉酒具后的合规稿" : "比例恢复的重试成片"} />
             {resolved ? (
               <span className="studio-stamp studio-stamp-pass">{culture ? "替换后通过" : "自动重试通过"}</span>
             ) : <span className="studio-stamp studio-stamp-pending">{culture ? "正在替换" : "正在重试"}</span>}
           </div>
-          <figcaption>{culture ? "合规成片 · 阿拉伯小杯咖啡" : "重试成片 · 保留耳形与蕾丝领"}</figcaption>
+          <figcaption>{culture ? "合规成片 · 只留小杯茶和椰枣" : "重试成片 · 比例与原图一致"}</figcaption>
         </figure>
       </div>
     </aside>
@@ -47,8 +47,9 @@ export function StudioProgress({
   const activeStep = STEP_ORDER.find((step) => step.key === update.activeKey);
   const activePhase = update.steps.find((step) => step.key === update.activeKey)?.phase;
   const resolved = activePhase === "regen" || activePhase === "retry";
-  const showCheckpoint = (fixture.id === "me-living" && update.activeKey === "culture")
-    || (fixture.id === "us-bedroom" && update.activeKey === "fidelity");
+  const showCheckpoint = !!fixture.images.blockedDraft && (
+    (fixture.id === "me-living" && update.activeKey === "culture")
+    || (fixture.id === "us-bedroom" && update.activeKey === "fidelity"));
 
   return (
     <section className="studio-pipeline" aria-labelledby="studio-pipeline-title">

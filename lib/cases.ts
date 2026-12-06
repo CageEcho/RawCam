@@ -674,7 +674,7 @@ export const STUDIO_CASES = {
   },
   "me-living": {
     id: "me-living",
-    tabLabel: "中东风控",
+    tabLabel: "中东客厅",
     titleEn: "Middle East Living Room",
     productId: "puff",
     productName: PRODUCTS.puff.name,
@@ -715,8 +715,8 @@ export const STUDIO_CASES = {
   },
   "br-gap": {
     id: "br-gap",
-    tabLabel: "巴西缺口",
-    titleEn: "Brazil Knowledge Gap",
+    tabLabel: "巴西客厅",
+    titleEn: "Brazilian Living Room",
     productId: null,
     productName: "待补场景",
     market: "br",
